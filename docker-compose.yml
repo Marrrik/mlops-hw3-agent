@@ -50,6 +50,9 @@ services:
     image: arizephoenix/phoenix:version-22.1.0
     environment:
       PHOENIX_WORKING_DIR: /mnt/data
+      # Phoenix >= 11.2026 enables auth by default in Docker; here it is reachable only on 127.0.0.1 and the
+      # compose network, so OTLP export from the app is accepted without an API key.
+      PHOENIX_ENABLE_AUTH: "false"
     volumes:
       - phoenix:/mnt/data
     ports:
