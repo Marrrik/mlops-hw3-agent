@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.pytest_traces/
+weights/
+VERSION
+results/eval/*/*/cases.jsonl.tmp

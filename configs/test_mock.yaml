@@ -1,0 +1,38 @@
+# Configuration for automated tests against the LLM simulator (no paid calls, no GPU).
+name: test_mock
+description: LLM simulator, hash embeddings, short timeouts
+prompt: system_v1
+tools: [search_knowledge, get_account, get_service_status, get_ticket, create_ticket]
+llm:
+  model: mock-llm
+  temperature: 0.0
+  seed: 1
+  max_output_tokens: 256
+  connect_timeout_s: 1
+  first_token_timeout_s: 1.5
+  idle_timeout_s: 1.5
+  call_timeout_s: 5
+  max_retries: 2
+  backoff_base_s: 0.05
+  backoff_max_s: 0.5
+  max_concurrent_calls: 4
+pricing:
+  kind: assumption
+  currency: USD
+  input_per_1m: 0.05
+  output_per_1m: 0.20
+  source: "test value"
+  date: "2026-12-08"
+retrieval: {mode: dense, auto: true, top_k: 4, candidate_k: 12}
+index: {embedding_provider: hash, embedding_model: hash256, corpus_path: data/knowledge.jsonl}
+memory: {top_k: 5}
+context: {max_input_tokens: 6000}
+limits:
+  max_llm_calls: 4
+  max_tool_calls: 5
+  max_identical_tool_calls: 1
+  max_blocked_tool_calls: 2
+  request_deadline_s: 8
+  max_concurrent_requests: 4
+  queue_timeout_s: 1
+  max_total_output_tokens: 800

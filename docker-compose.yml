@@ -1,0 +1,154 @@
+name: nimbus-hw3
+
+x-py: &py
+  build:
+    context: .
+    args:
+      APP_VERSION: ${APP_VERSION:-dev}
+  image: nimbus-hw3-py:${APP_VERSION:-dev}
+  env_file: .env
+
+x-pyenv: &pyenv
+  DATABASE_URL: postgresql://nimbus:${POSTGRES_PASSWORD}@postgres:5432/agent
+  DOMAIN_DATABASE_URL: postgresql://nimbus:${POSTGRES_PASSWORD}@postgres:5432/domain
+  QDRANT_URL: http://qdrant:6333
+  DOMAIN_URL: http://domain:8001
+  APP_URL: http://app:8000
+  OTLP_ENDPOINT: http://phoenix:6006/v1/traces
+  TRACES_DIR: /data/traces
+  EMBEDDING_CACHE: /models
+
+services:
+  postgres:
+    image: postgres:16.16-alpine
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: agent
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d agent"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.1
+    volumes:
+      - qdrant:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  phoenix:
+    image: arizephoenix/phoenix:version-22.1.0
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+    volumes:
+      - phoenix:/mnt/data
+    ports:
+      - "127.0.0.1:${PHOENIX_PORT:-6006}:6006"
+    restart: unless-stopped
+
+  domain:
+    <<: *py
+    command: ["uvicorn", "nimbus.domain.app:create_domain_app", "--factory", "--host", "0.0.0.0", "--port", "8001"]
+    environment: *pyenv
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"]
+      interval: 3s
+      timeout: 4s
+      retries: 30
+    restart: unless-stopped
+
+  app:
+    <<: *py
+    command: ["uvicorn", "nimbus.agent.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000",
+              "--timeout-graceful-shutdown", "5"]
+    environment: *pyenv
+    volumes:
+      - traces:/data/traces
+      - models:/models
+      - ./configs:/app/configs:ro      # release = switch AGENT_CONFIG + controlled restart
+      - ./prompts:/app/prompts:ro
+      - ./data:/app/data:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8000"
+    depends_on:
+      postgres: {condition: service_healthy}
+      qdrant: {condition: service_healthy}
+      domain: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 120          # the first start downloads the embedding model into the models volume
+      start_period: 20s
+    restart: unless-stopped
+
+  # Operator/evaluation commands (health, seed, eval, load, trace export). Writes ./results as the host user.
+  tools:
+    <<: *py
+    profiles: ["tools"]
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      <<: *pyenv
+      HOME: /tmp
+    volumes:
+      - ./results:/app/results
+      - ./data:/app/data:ro
+      - ./configs:/app/configs:ro
+      - traces:/data/traces:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Automated tests: in-process app/domain/LLM simulator against throwaway schemas and collections.
+  tests:
+    <<: *py
+    profiles: ["test"]
+    command: ["pytest"]
+    environment:
+      TEST_DATABASE_URL: postgresql://nimbus:${POSTGRES_PASSWORD}@postgres:5432/agent_test
+      TEST_DOMAIN_DATABASE_URL: postgresql://nimbus:${POSTGRES_PASSWORD}@postgres:5432/domain_test
+      QDRANT_URL: http://qdrant:6333
+      LLM_API_KEY: ""
+    depends_on:
+      postgres: {condition: service_healthy}
+      qdrant: {condition: service_healthy}
+
+  # Self-hosted LLM profile (needs an NVIDIA GPU with >= 24 GB free; see README "LLM").
+  vllm:
+    image: vllm/vllm-openai:v0.19.1
+    profiles: ["llm"]
+    command: ["--model", "/weights", "--served-model-name", "qwen3-8b", "--max-model-len", "8192",
+              "--gpu-memory-utilization", "${VLLM_GPU_UTIL:-0.6}", "--enable-auto-tool-choice",
+              "--tool-call-parser", "hermes", "--api-key", "${LLM_API_KEY}"]
+    volumes:
+      - ${LLM_WEIGHTS_DIR:-./weights/Qwen3-8B}:/weights:ro
+    ports:
+      - "127.0.0.1:${VLLM_PORT:-8100}:8000"
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["${VLLM_DEVICE:-0}"]
+              capabilities: [gpu]
+
+volumes:
+  pgdata:
+  qdrant:
+  phoenix:
+  traces:
+  models:

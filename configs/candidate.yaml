@@ -1,0 +1,70 @@
+# Candidate agent configuration: identical to baseline except the system prompt (system_v1 -> system_v2).
+# Baseline agent configuration. Every request stores the resulting config_version
+# (name + hash of this file, the prompt text and the tool schemas).
+name: candidate
+description: Qwen3-8B (vLLM, non-thinking), dense retrieval multilingual-e5-large, prompt system_v2 (the only change)
+prompt: system_v2
+tools: [search_knowledge, get_account, get_service_status, get_ticket, create_ticket]
+
+llm:
+  model: qwen3-8b                 # served-model-name of the OpenAI-compatible endpoint
+  temperature: 0.2
+  top_p: 0.9
+  seed: null                      # not fixed on purpose: repeated eval attempts show run-to-run spread
+  max_output_tokens: 512
+  extra_body:
+    chat_template_kwargs: {enable_thinking: false}
+  connect_timeout_s: 5
+  first_token_timeout_s: 30
+  idle_timeout_s: 20
+  call_timeout_s: 60
+  max_retries: 2
+  backoff_base_s: 0.5
+  backoff_max_s: 8
+  max_concurrent_calls: 8
+
+pricing:                          # local model: money is an explicit assumption, see README
+  kind: assumption
+  currency: USD
+  input_per_1m: 0.05
+  output_per_1m: 0.20
+  source: "assumption: hosted price level for an 8B open model, to be replaced with the provider list price"
+  date: "2026-12-08"
+
+retrieval:
+  mode: dense
+  auto: true
+  top_k: 4
+  candidate_k: 12
+  min_dense_score: 0.0
+  rrf_k: 60
+  injection_policy: warn
+
+index:
+  embedding_provider: fastembed
+  embedding_model: intfloat/multilingual-e5-large
+  chunk_max_chars: 500
+  chunk_overlap_sentences: 1
+  corpus_path: data/knowledge.jsonl
+
+memory:
+  top_k: 5
+  min_score: 0.0
+
+context:
+  max_input_tokens: 6000
+  history_max_turns: 6
+  kb_max_tokens: 2200
+  memory_max_tokens: 400
+  chars_per_token: 2.5
+
+limits:
+  max_llm_calls: 5
+  max_tool_calls: 6
+  max_identical_tool_calls: 1
+  max_blocked_tool_calls: 2
+  request_deadline_s: 90
+  max_user_message_chars: 4000
+  max_concurrent_requests: 8
+  queue_timeout_s: 10
+  max_total_output_tokens: 1500

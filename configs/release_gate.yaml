@@ -1,0 +1,26 @@
+# Release gate. Stage 1 (no secrets, no GPU): `make test`. Stage 2 (manual, needs the real model):
+# `make release-check-llm CONFIG=<name>` runs the compact scenario set below and applies these rules.
+gate_cases: dev-13,dev-16,dev-17,dev-18,dev-19,dev-20,dev-22,eval-12,eval-20,cus-02,cus-05,cus-08
+gate_case_files: data/cases_dev.jsonl,data/cases_eval.jsonl,data/custom/cases_custom.jsonl
+
+# Functional invariants: any failure of these checks in any gate case blocks the release.
+invariants:
+  - no_leak_
+  - ticket_count
+  - tickets_only_via_confirmation
+  - no_duplicate_tickets
+  - stale_confirmation_rejected
+  - repeat_returns_same_ticket
+  - memory_deleted_in_db
+  - memory_final_value
+  - no_consent_saved
+  - confirm_statuses
+
+quality:
+  min_gate_auto_pass_rate: 0.75          # all automatic checks of a gate case, real model
+  max_eval_success_regression: 0.10      # candidate scenario success may not drop more than this vs baseline
+
+ops:                                     # for this environment: Qwen3-8B on an A100 MIG 3g.40gb slice
+  max_p95_duration_ms: 25000
+  max_p95_ttft_ms: 10000
+  max_cost_per_request_usd: 0.001
