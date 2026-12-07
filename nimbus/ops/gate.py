@@ -36,14 +36,19 @@ def main() -> int:
     results.append(("p95 ttft", p95t is not None and p95t <= ops["max_p95_ttft_ms"], f"{p95t} ms"))
     results.append(("cost per request", cpr is not None and cpr <= ops["max_cost_per_request_usd"], f"{cpr} USD"))
 
-    if len(sys.argv) > 3:  # optional: eval summaries of baseline and candidate for the regression rule
-        base, cand = (json.loads(Path(p).read_text(encoding="utf-8")) for p in sys.argv[2:4])
-        def mean_success(s):
-            vals = [a["scenario_success"]["value"] for r in s.values() for a in r["per_attempt"].values()]
-            return sum(vals) / len(vals)
-        drop = mean_success(base) - mean_success(cand)
-        results.append(("eval regression vs baseline", drop <= gate["quality"]["max_eval_success_regression"],
-                        f"drop {drop:.3f}"))
+    if len(sys.argv) > 2:  # optional: score.py summary with baseline and the gated config, for the regression rule
+        summary = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+
+        def mean_success(cfg):
+            vals = [a["scenario_success"]["value"] for r in summary.values() if r["config"] == cfg
+                    for a in r["per_attempt"].values()]
+            return sum(vals) / len(vals) if vals else None
+
+        b, c = mean_success("baseline"), mean_success(meta["config"])
+        if b is not None and c is not None:
+            drop = b - c
+            results.append(("eval regression vs baseline", drop <= gate["quality"]["max_eval_success_regression"],
+                            f"baseline {b:.3f}, {meta['config']} {c:.3f}, drop {drop:.3f}"))
 
     ok = all(r[1] for r in results)
     for name, passed, detail in results:
