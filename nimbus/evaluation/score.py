@@ -50,6 +50,15 @@ def doc_meta():
     return out
 
 
+PRICE = {"in": None, "out": None}  # USD per 1M tokens; when set, costs are recomputed from token counts
+
+
+def step_cost(s: dict) -> float:
+    if PRICE["in"] is not None:
+        return (s.get("input_tokens") or 0) / 1e6 * PRICE["in"] + (s.get("output_tokens") or 0) / 1e6 * PRICE["out"]
+    return s.get("cost_estimate") or 0.0
+
+
 def attempt_metrics(cases: list[dict], judg: dict, docs: dict) -> dict:
     n_cases = len(cases)
     success = []
@@ -129,7 +138,7 @@ def attempt_metrics(cases: list[dict], judg: dict, docs: dict) -> dict:
     states = defaultdict(int)
     for s in reqs:
         states[s.get("state")] += 1
-    total_cost = sum(s.get("cost_estimate") or 0 for c in cases for s in c.get("steps", []) if s.get("request_id"))
+    total_cost = sum(step_cost(s) for c in cases for s in c.get("steps", []) if s.get("request_id"))
     return {
         "scenario_success": frac(n_succ, n_cases),
         "retrieval_hit_at_k_all_expected": frac(hit_ok, hit_steps),
@@ -168,7 +177,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("runs", nargs="+")
     ap.add_argument("--out", default="")
+    ap.add_argument("--price-in", type=float, default=None, help="USD per 1M input tokens (recompute costs)")
+    ap.add_argument("--price-out", type=float, default=None, help="USD per 1M output tokens")
     a = ap.parse_args()
+    PRICE["in"], PRICE["out"] = a.price_in, a.price_out
     docs = doc_meta()
     report = {}
     for r in a.runs:

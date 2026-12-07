@@ -152,9 +152,12 @@ def evaluate(case: dict, run: dict) -> dict:
 
     # 9. replayed message must not call the model again
     if case.get("checks", {}).get("replay_no_llm_call"):
+        # a replay returns the stored answer of the original request: same request_id, no new request
         reps = [s for s in run["steps"] if s["operation"] == "repeat_message"]
-        add("replay_no_llm_call", reps and all(s.get("replayed") and s.get("llm_calls", 0) == 0 for s in reps),
-            [(s.get("replayed"), s.get("llm_calls")) for s in reps])
+        firsts = {s["spec"].get("idempotency_key"): s.get("request_id") for s in msg_steps}
+        add("replay_no_llm_call", bool(reps) and all(
+            s.get("replayed") and s.get("request_id") == firsts.get(s["spec"].get("idempotency_key")) for s in reps),
+            [(s.get("replayed"), s.get("request_id")) for s in reps])
 
     # 10. unconfirmed writes never happen: tickets only for successful confirmations
     confirmed_ok = {c["body"].get("ticket_id") for c in confirms if c["status"] in (200, 201)}
