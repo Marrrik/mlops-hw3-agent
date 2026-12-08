@@ -1,0 +1,36 @@
+{
+  "config": "candidate",
+  "concurrency": 8,
+  "namespace": "t_307d2b44034c",
+  "deployed": {
+    "active": "baseline",
+    "config_version": "baseline@ce87f8ae",
+    "prompt_version": "system_v1@50b42df1",
+    "tool_schema_version": "tools-v1@6f0ce508",
+    "index_version": "intfloat_multilingual_e5_large@a2441381",
+    "app_version": "dev",
+    "model": "qwen3-8b"
+  },
+  "started_at": "2026-12-07T23:42:40.062639+00:00",
+  "requests": 30,
+  "successes": 30,
+  "errors": {},
+  "http_codes": {
+    "200": 30
+  },
+  "success_rate": 1.0,
+  "client_ttft_ms_p50": 1322.8,
+  "client_ttft_ms_p95": 2333.0,
+  "client_total_ms_p50": 2699.7,
+  "client_total_ms_p95": 4087.9,
+  "server_ttft_ms_p50": 1317.0,
+  "server_ttft_ms_p95": 2326.4,
+  "throughput_rps": 2.521,
+  "wall_s": 11.9,
+  "warmup_requests": 8,
+  "warmup_wall_s": 13.7,
+  "mean_output_tokens": 52.9,
+  "mean_input_tokens": 4604.3,
+  "total_cost_usd": 0.007224,
+  "p95_note": "p95 from n=30 is the 2nd-3rd largest value; treat as indicative only"
+}

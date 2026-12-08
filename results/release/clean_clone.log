@@ -1,0 +1,39 @@
+created .env (random secrets; set LLM_BASE_URL/LLM_API_KEY for your model endpoint)
+== make up
+ Container nimbus-clean-phoenix-1  Healthy
+ Container nimbus-clean-app-1  Healthy
+app: http://127.0.0.1:8080  traces: http://127.0.0.1:6006
+
+real	3m5.669s
+user	0m0.493s
+sys	0m0.268s
+== make seed
+knowledge base: {"index_version": "intfloat_multilingual_e5_large@a2441381", "documents": 27, "chunks": 27, "active_documents": 22, "collection": "nimbus_kb_intfloat_multilingual_e5_large", "points_in_store": 27, "principals": "seeded"}
+domain state:   {"namespace": "default", "seed_tickets_inserted": 3, "tickets_total": 3}
+== make seed again (no duplicates)
+knowledge base: {"index_version": "intfloat_multilingual_e5_large@a2441381", "documents": 27, "chunks": 27, "active_documents": 22, "collection": "nimbus_kb_intfloat_multilingual_e5_large", "points_in_store": 27, "principals": "seeded"}
+domain state:   {"namespace": "default", "seed_tickets_inserted": 0, "tickets_total": 3}
+== make health
+docker compose --profile tools run --rm --no-deps tools python -m nimbus.ops.health
+app            OK  config=baseline@ce87f8ae app_version=clean-dc30536
+postgres       OK  
+qdrant         OK  {'kb_points': 27}
+domain         OK  
+index          OK  {'index_version': 'intfloat_multilingual_e5_large@a2441381'}
+phoenix        OK  (trace viewer, optional for serving)
+------------------------------------------------------------
+llm            OK  base_url=http://host.docker.internal:8100/v1 model=qwen3-8b served=['qwen3-8b'] 
+== make test
+PASSED tests/test_proposals.py::test_failed_write_can_be_retried_without_duplicate
+46 passed in 15.43s
+== make down / up (data kept)
+qdrant         OK  {'kb_points': 27}
+index          OK  {'index_version': 'intfloat_multilingual_e5_large@a2441381'}
+== make clean
+ Network nimbus-clean_default  Removed
+docker image rm nimbus-hw3-py:clean-dc30536
+Untagged: nimbus-hw3-py:clean-dc30536
+Deleted: sha256:2d93dbffb9307b29b8a4975b4136bab6c8784167134dc1d8c073bb341f071386
+clean volumes left: 0
+main volumes: 5
+EXIT_CODE 0

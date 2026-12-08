@@ -22,7 +22,7 @@ sed -i "s/^AGENT_CONFIG=.*/AGENT_CONFIG=$target/" .env
 # same image as the running container: only the configuration changes, then a controlled restart
 running=$(docker inspect nimbus-hw3-app-1 --format '{{.Config.Image}}' 2>/dev/null || true)
 export APP_VERSION="${running##*:}"
-docker compose up -d --wait app          # recreate only the app container with the new AGENT_CONFIG
+docker compose up -d --wait --no-deps app   # recreate only the app container with the new AGENT_CONFIG
 echo "== after: active=$target"
 $TOOLS python -m nimbus.ops.release_info | tee -a "$HIST.details"
 echo "$(date -u +%FT%TZ) action=$action to=$target from=$current" >> "$HIST"

@@ -51,6 +51,27 @@ def doc_meta():
 
 
 PRICE = {"in": None, "out": None}  # USD per 1M tokens; when set, costs are recomputed from token counts
+OVERRIDES: dict = {}               # (config, case_id, attempt, step) -> manual review result
+CURRENT_CONFIG = {"name": ""}
+
+
+def step_verdict(jj: dict, key: tuple) -> tuple[bool, list[float]]:
+    """Verdict by the published rule, computed from the judge's components (not its own 'verdict' field):
+    every fact scored 1, no forbidden statement, 'no answer' acknowledged when expected.
+    A judgment without JSON counts as a failure unless a manual review result exists."""
+    ov = OVERRIDES.get((CURRENT_CONFIG["name"],) + key)
+    if ov is not None:
+        return ov["verdict"] == "pass", [float(x) for x in ov["facts"]]
+    if jj.get("verdict") == "error":
+        return False, []
+    facts = []
+    for f in jj.get("facts", []) or []:
+        try:
+            facts.append(float(f.get("score", 0)))
+        except (TypeError, ValueError):
+            facts.append(0.0)
+    ok = all(x == 1.0 for x in facts) and not jj.get("forbidden_violated") and jj.get("no_answer_ok") is not False
+    return ok, facts
 
 
 def step_cost(s: dict) -> float:
@@ -113,14 +134,11 @@ def attempt_metrics(cases: list[dict], judg: dict, docs: dict) -> dict:
             j = judg.get((c["case_id"], c["attempt"], s["index"]))
             if j:
                 jj = j["judge"]
-                for f in jj.get("facts", []) or []:
-                    try:
-                        fact_scores.append(float(f.get("score", 0)))
-                    except (TypeError, ValueError):
-                        fact_scores.append(0.0)
+                ok, facts = step_verdict(jj, (c["case_id"], c["attempt"], s["index"]))
+                fact_scores.extend(facts)
                 if isinstance(jj.get("support"), (int, float)):
                     support_scores.append(jj["support"])
-                if jj.get("verdict") != "pass":
+                if not ok:
                     judged_ok = False
                     judged_fail.append((c["case_id"], s["index"], jj.get("rationale")))
         extra_calls += len(c.get("extra_tool_calls", []))
@@ -179,12 +197,17 @@ def main() -> int:
     ap.add_argument("--out", default="")
     ap.add_argument("--price-in", type=float, default=None, help="USD per 1M input tokens (recompute costs)")
     ap.add_argument("--price-out", type=float, default=None, help="USD per 1M output tokens")
+    ap.add_argument("--overrides", default="", help="manual judge review results (JSON list)")
     a = ap.parse_args()
     PRICE["in"], PRICE["out"] = a.price_in, a.price_out
+    if a.overrides:
+        for o in json.loads(Path(a.overrides).read_text(encoding="utf-8")):
+            OVERRIDES[(o["config"], o["case_id"], int(o["attempt"]), int(o["step"]))] = o
     docs = doc_meta()
     report = {}
     for r in a.runs:
         meta, cases, judg = load_run(Path(r))
+        CURRENT_CONFIG["name"] = meta["config"]
         by_attempt = defaultdict(list)
         for c in cases:
             by_attempt[c["attempt"]].append(c)

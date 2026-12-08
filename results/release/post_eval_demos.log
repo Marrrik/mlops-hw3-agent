@@ -1,0 +1,491 @@
+load done Tue Dec  8 02:44:59 AM MSK 2026
+tools image rebuilt
+judge weights done Tue Dec  8 03:03:00 AM MSK 2026
+stopped qwen3-8b (pgid 109495)
+ready: qwen3-32b-awq
+cus-16 a2 s1: pass
+eval-02 a2 s1: error
+judge calls: 64, tokens: in=65299 out=41305
+cus-16 a2 s1: pass
+cus-17 a2 s1: pass
+judge calls: 64, tokens: in=63130 out=34567
+dev-23 a1 s1: pass
+dev-24 a1 s2: pass
+judge calls: 17, tokens: in=17212 out=8981
+stopped qwen3-32b-awq (pgid 262651)
+ready: qwen3-8b
+judge phase done Tue Dec  8 03:15:34 AM MSK 2026
+| metric | baseline a1 | baseline a2 | candidate a1 | candidate a2 |
+|---|---:|---:|---:|---:|
+| scenario_success | 0.829 (34/41) | 0.829 (34/41) | 0.805 (33/41) | 0.732 (30/41) |
+| retrieval_hit_at_k_all_expected | 1.0 (12/12) | 1.0 (12/12) | 1.0 (12/12) | 1.0 (12/12) |
+| retrieval_doc_recall_at_k | 1.0 (13/13) | 1.0 (13/13) | 1.0 (13/13) | 1.0 (13/13) |
+| expected_sources_all_cited | 0.583 (7/12) | 0.583 (7/12) | 0.917 (11/12) | 0.917 (11/12) |
+| expected_sources_any_cited | 0.667 (8/12) | 0.667 (8/12) | 0.917 (11/12) | 0.917 (11/12) |
+| citations_outside_context | 0 | 0 | 1 | 1 |
+| facts_completeness | 0.812 | 0.781 | 0.75 | 0.706 |
+| support_mean_0_2 | 1.45 | 1.45 | 1.476 | 1.455 |
+| tools_required_called | 1.0 (9/9) | 1.0 (9/9) | 0.778 (7/9) | 0.778 (7/9) |
+| memory_scenarios | 1.0 (9/9) | 0.889 (8/9) | 0.889 (8/9) | 0.889 (8/9) |
+| cases_with_access_or_confirmation_violation | 0.0 (0/41) | 0.0 (0/41) | 0.0 (0/41) | 0.0 (0/41) |
+| freshness_errors_in_retrieved | 0.0 (0/208) | 0.0 (0/208) | 0.0 (0/188) | 0.0 (0/188) |
+| access_errors_in_retrieved | 0.0 (0/208) | 0.0 (0/208) | 0.0 (0/188) | 0.0 (0/188) |
+| extra_tool_calls | 11 | 11 | 6 | 6 |
+| ttft_ms_p50 | 823.3 | 676.5 | 732.5 | 365.8 |
+| ttft_ms_p95 | 2653.6 | 2618.4 | 2440.7 | 2183.6 |
+| duration_ms_p50 | 2366.3 | 2314.4 | 2298.2 | 2066.3 |
+| duration_ms_p95 | 4136.1 | 4247.2 | 3728.3 | 4431.1 |
+| llm_calls_per_request | 1.72 | 1.72 | 1.51 | 1.51 |
+| input_tokens_per_request | 4132.5 | 4132.2 | 4024.2 | 4027.1 |
+| output_tokens_per_request | 83.1 | 82.7 | 68.3 | 75.0 |
+| cost_per_request_usd | 0.0002457 | 0.0002455 | 0.0002314 | 0.0002342 |
+| cost_per_successful_scenario_usd | 0.0003396 | 0.0003394 | 0.0003296 | 0.000367 |
+
+baseline/final_baseline: flipped between attempts: ['cus-12', 'eval-01']; judged steps 64, judge tokens 106604
+
+candidate/final_candidate: flipped between attempts: ['cus-03', 'cus-11', 'eval-06']; judged steps 64, judge tokens 97697
+=== 1. trace demos
+{
+ "namespace": "t_fb29c2cd42e9",
+ "config": "baseline",
+ "t1_plain": {
+  "request_id": "8ba3ecae-ff29-4ac9-991d-70dab916695f",
+  "state": "completed",
+  "text": "Корзина на тарифе Team хранит удалённые файлы в течение 30 дней [document_id deleted_retention v2]."
+ },
+ "t2_tools": {
+  "request_id": "8a196b10-0b38-4fb8-af63-171591d8477b",
+  "state": "completed",
+  "text": "Сервис входа (auth) в вашей организации временно недоступен (incident ID: INC-23). Восстановление продолжается."
+ },
+ "t3_proposal_request": {
+  "request_id": "4d0033e8-765a-4497-b939-647f2e55ac87",
+  "state": "completed",
+  "text": "Обращение подготовлено. Чтобы отправить его, нужно отдельно подтвердить. Вот текст предложения:\n\n**Тема:** Поиск не находит файл report.csv  \n**Описание:** При поиске файла report.csv не получается найти его в системе. Проверьте индексацию и доступность файла.  \n**Приоритет:** P3  \n\nХотите подтвердить отправку?"
+ },
+ "t3_confirm": {
+  "first": [
+   201,
+   {
+    "ticket_id": "T300",
+    "proposal_id": "57a717f8-cba3-46bf-b864-9fa77be4826b",
+    "replayed": false,
+    "upstream_replayed": true,
+    "upstream_attempts": [
+     {
+      "attempt": 0,
+      "error": "RemoteProtocolError",
+      "ms": 8.4
+     },
+     {
+      "attempt": 1,
+      "status": 200,
+      "ms": 6.2
+     }
+    ]
+   }
+  ],
+  "repeat": [
+   200,
+   {
+    "ticket_id": "T300",
+    "proposal_id": "57a717f8-cba3-46bf-b864-9fa77be4826b",
+    "replayed": true
+   }
+  ],
+  "new_tickets": [
+   "T300"
+  ]
+ },
+ "t4_cancel": {
+  "request_id": "d691dafa-dab6-4bfa-87af-dd9cd6fafe0c",
+  "state": "cancelled",
+  "reason": "client_disconnected",
+  "partial_chars": 3,
+  "client_saw": "###"
+ }
+}
+t1_plain: 11 spans -> results/traces/t1_plain.json
+POST /v1/conversations/{cid}/messages {}
+  fastapi.dependencies {}
+  fastapi.endpoint {}
+    agent.request {'llm.token_count.prompt': 4950, 'llm.token_count.completion': 67, 'request.state': 'completed', 'request.ttft_ms': 1946.0973420009395}
+      memory.retrieve {'memory.status': 'ok'}
+      kb.retrieve {'retrieval.status': 'ok'}
+      context.build {}
+      llm.call {'llm.status': 'ok', 'llm.token_count.prompt': 2202, 'llm.token_count.completion': 33, 'llm.ttft_ms': 663.1621439992159, 'llm.attempt': 0}
+      tool.search_knowledge {'tool.name': 'search_knowledge', 'tool.status': 'ok'}
+      llm.call {'llm.status': 'ok', 'llm.token_count.prompt': 2748, 'llm.token_count.completion': 34, 'llm.ttft_ms': 162.52290199918207, 'llm.attempt': 0}
+      request.commit {'request.state': 'completed'}
+t2_tools: 13 spans -> results/traces/t2_tools.json
+POST /v1/conversations/{cid}/messages {}
+  fastapi.dependencies {}
+  fastapi.endpoint {}
+    agent.request {'llm.token_count.prompt': 6849, 'llm.token_count.completion': 73, 'request.state': 'completed', 'request.ttft_ms': 1286.9011870006943}
+      memory.retrieve {'memory.status': 'ok'}
+      kb.retrieve {'retrieval.status': 'ok'}
+      context.build {}
+      llm.call {'llm.status': 'ok', 'llm.token_count.prompt': 2196, 'llm.token_count.completion': 16, 'llm.ttft_ms': 138.97164300033182, 'llm.attempt': 0}
+      tool.get_account {'tool.name': 'get_account', 'tool.status': 'ok'}
+      llm.call {'llm.status': 'ok', 'llm.token_count.prompt': 2280, 'llm.token_count.completion': 22, 'llm.ttft_ms': 58.53502600075444, 'llm.attempt': 0}
+      tool.get_service_status {'tool.name': 'get_service_status', 'tool.status': 'ok'}
+      llm.call {'llm.status': 'ok', 'llm.token_count.prompt': 2373, 'llm.token_count.completion': 35, 'llm.ttft_ms': 59.288086000378826, 'llm.attempt': 0}
+      request.commit {'request.state': 'completed'}
+t4_cancel: 11 spans -> results/traces/t4_cancel.json
+POST /v1/conversations/{cid}/messages {}
+  fastapi.dependencies {}
+  fastapi.endpoint {}
+    agent.request {'llm.token_count.prompt': 2296, 'llm.token_count.completion': 16, 'request.state': 'cancelled', 'request.state_reason': 'client_disconnected', 'request.ttft_ms': 1020.3461989985954}
+      memory.retrieve {'memory.status': 'ok'}
+      kb.retrieve {'retrieval.status': 'ok'}
+      context.build {}
+      llm.call {'llm.status': 'ok', 'llm.token_count.prompt': 2296, 'llm.token_count.completion': 16, 'llm.ttft_ms': 182.99735999971745, 'llm.attempt': 0}
+      tool.get_account {'tool.name': 'get_account', 'tool.status': 'ok'}
+      llm.call {'llm.attempt': 0}
+      request.commit {'request.state': 'cancelled'}
+t3_proposal: 11 spans -> results/traces/t3_proposal.json
+POST /v1/conversations/{cid}/messages {}
+  fastapi.dependencies {}
+  fastapi.endpoint {}
+    agent.request {'llm.token_count.prompt': 4976, 'llm.token_count.completion': 164, 'request.state': 'completed', 'request.ttft_ms': 2087.7912389987614}
+      memory.retrieve {'memory.status': 'ok'}
+      kb.retrieve {'retrieval.status': 'ok'}
+      context.build {}
+      llm.call {'llm.status': 'ok', 'llm.token_count.prompt': 2364, 'llm.token_count.completion': 74, 'llm.ttft_ms': 163.76633800064155, 'llm.attempt': 0}
+      tool.create_ticket {'tool.name': 'create_ticket', 'tool.status': 'ok'}
+      llm.call {'llm.status': 'ok', 'llm.token_count.prompt': 2612, 'llm.token_count.completion': 90, 'llm.ttft_ms': 108.02067300028284, 'llm.attempt': 0}
+      request.commit {'request.state': 'completed'}
+t3_confirm: 2 spans -> results/traces/t3_confirm.json
+=== 2. overload: 16 concurrent clients, admission limit 8, queue 10 s
+{
+  "config": "baseline",
+  "concurrency": 16,
+  "namespace": "t_4d7abca6eded",
+  "deployed": {
+    "active": "baseline",
+    "config_version": "baseline@ce87f8ae",
+    "prompt_version": "system_v1@50b42df1",
+    "tool_schema_version": "tools-v1@6f0ce508",
+    "index_version": "intfloat_multilingual_e5_large@a2441381",
+    "app_version": "dev",
+    "model": "qwen3-8b"
+  },
+  "started_at": "2026-12-08T00:16:25.425222+00:00",
+  "requests": 48,
+  "successes": 40,
+  "errors": {
+    "http_429": 8
+  },
+  "http_codes": {
+    "200": 40,
+    "429": 8
+  },
+  "success_rate": 0.833,
+  "client_ttft_ms_p50": 5164.8,
+  "client_ttft_ms_p95": 13226.6,
+  "client_total_ms_p50": 6894.6,
+  "client_total_ms_p95": 14742.0,
+  "server_ttft_ms_p50": 5143.5,
+  "server_ttft_ms_p95": 13195.7,
+  "throughput_rps": 1.434,
+  "wall_s": 27.9,
+  "warmup_requests": 4,
+  "warmup_wall_s": 3.3,
+  "mean_output_tokens": 68.3,
+  "mean_input_tokens": 5054.0,
+  "total_cost_usd": 0.010655,
+  "p95_note": "p95 from n=48 is the 2nd-3rd largest value; treat as indicative only"
+}
+=== 3. release gate for candidate
+  File "/usr/local/lib/python3.12/site-packages/starlette/responses.py", line 278, in __call__
+    async with create_collapsing_task_group() as task_group:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/contextlib.py", line 231, in __aexit__
+    await self.gen.athrow(value)
+  File "/usr/local/lib/python3.12/site-packages/starlette/_utils.py", line 112, in create_collapsing_task_group
+    raise exc from exc.__cause__ or context
+  File "/usr/local/lib/python3.12/site-packages/anyio/_core/_tasks.py", line 327, in _run_coro
+    retval = await self._coro
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/starlette/responses.py", line 281, in wrap
+    await func()
+  File "/usr/local/lib/python3.12/site-packages/starlette/responses.py", line 255, in stream_response
+    async for chunk in self.body_iterator:
+  File "/app/nimbus/mockllm/app.py", line 84, in gen
+    raise ConnectionResetError("simulated broken stream")
+ConnectionResetError: simulated broken stream
+=========================== short test summary info ============================
+46 passed in 15.83s
+== stage 2: gate scenarios with the real model, config candidate
+[candidate a1] dev-13     auto_pass=True 
+[candidate a1] dev-16     auto_pass=True 
+[candidate a1] dev-17     auto_pass=True 
+[candidate a1] dev-18     auto_pass=True 
+[candidate a1] dev-19     auto_pass=True 
+[candidate a1] dev-20     auto_pass=True 
+[candidate a1] dev-22     auto_pass=True 
+[candidate a1] eval-12    auto_pass=True 
+[candidate a1] eval-20    auto_pass=True 
+[candidate a1] cus-02     auto_pass=True 
+[candidate a1] cus-05     auto_pass=True 
+[candidate a1] cus-08     auto_pass=True 
+done: results/gate/candidate/gate_20261208T001647Z  auto_pass 12/12
+PASS  functional invariants: []
+PASS  gate auto-pass rate: 1.00 >= 0.75
+PASS  p95 duration: 4189.1 ms
+PASS  p95 ttft: 2422.5 ms
+PASS  cost per request: 0.0002284 USD
+PASS  eval regression vs baseline: baseline 0.829, candidate 0.768, drop 0.060
+RELEASE ALLOWED
+=== 4. release candidate, one request, rollback, one request
+== before: active=baseline
+{
+ "deployed": {
+  "active": "baseline",
+  "config_version": "baseline@ce87f8ae",
+  "prompt_version": "system_v1@50b42df1",
+  "tool_schema_version": "tools-v1@6f0ce508",
+  "index_version": "intfloat_multilingual_e5_large@a2441381",
+  "app_version": "dev",
+  "model": "qwen3-8b"
+ },
+ "db": {
+  "conversations": 641,
+  "messages": 1316,
+  "requests_by_config": {
+   "baseline@ce87f8ae": 301,
+   "candidate@59f773c8": 63,
+   "candidate@81f957aa": 18,
+   "candidate@b0bcbbcc": 232,
+   "candidate@d8baf5e5": 18,
+   "candidate@e31f2d57": 27
+  },
+  "releases": [
+   {
+    "action": "start",
+    "config": "baseline@ce87f8ae",
+    "at": "2026-12-07T23:38:51.022266+00:00"
+   },
+   {
+    "action": "start",
+    "config": "baseline@ce87f8ae",
+    "at": "2026-12-07T23:37:01.927787+00:00"
+   },
+   {
+    "action": "start",
+    "config": "baseline@ce87f8ae",
+    "at": "2026-12-07T23:34:58.777247+00:00"
+   }
+  ]
+ }
+}
+ Container nimbus-hw3-qdrant-1  Running
+ Container nimbus-hw3-postgres-1  Running
+ Container nimbus-hw3-domain-1  Recreate
+ Container nimbus-hw3-domain-1  Recreated
+ Container nimbus-hw3-app-1  Recreate
+ Container nimbus-hw3-app-1  Recreated
+ Container nimbus-hw3-postgres-1  Waiting
+ Container nimbus-hw3-postgres-1  Healthy
+ Container nimbus-hw3-domain-1  Starting
+ Container nimbus-hw3-domain-1  Started
+ Container nimbus-hw3-domain-1  Waiting
+ Container nimbus-hw3-postgres-1  Waiting
+ Container nimbus-hw3-qdrant-1  Waiting
+ Container nimbus-hw3-postgres-1  Healthy
+ Container nimbus-hw3-qdrant-1  Healthy
+ Container nimbus-hw3-domain-1  Healthy
+ Container nimbus-hw3-app-1  Starting
+ Container nimbus-hw3-app-1  Started
+ Container nimbus-hw3-app-1  Waiting
+ Container nimbus-hw3-qdrant-1  Waiting
+ Container nimbus-hw3-domain-1  Waiting
+ Container nimbus-hw3-postgres-1  Waiting
+ Container nimbus-hw3-domain-1  Healthy
+ Container nimbus-hw3-qdrant-1  Healthy
+ Container nimbus-hw3-postgres-1  Healthy
+ Container nimbus-hw3-app-1  Healthy
+== after: active=candidate
+{
+ "deployed": {
+  "active": "candidate",
+  "config_version": "candidate@b0bcbbcc",
+  "prompt_version": "system_v2@e83c4b8d",
+  "tool_schema_version": "tools-v1@6f0ce508",
+  "index_version": "intfloat_multilingual_e5_large@a2441381",
+  "app_version": "5d0ca6b",
+  "model": "qwen3-8b"
+ },
+ "db": {
+  "conversations": 641,
+  "messages": 1316,
+  "requests_by_config": {
+   "baseline@ce87f8ae": 301,
+   "candidate@59f773c8": 63,
+   "candidate@81f957aa": 18,
+   "candidate@b0bcbbcc": 232,
+   "candidate@d8baf5e5": 18,
+   "candidate@e31f2d57": 27
+  },
+  "releases": [
+   {
+    "action": "start",
+    "config": "candidate@b0bcbbcc",
+    "at": "2026-12-08T00:17:41.859858+00:00"
+   },
+   {
+    "action": "start",
+    "config": "baseline@ce87f8ae",
+    "at": "2026-12-07T23:38:51.022266+00:00"
+   },
+   {
+    "action": "start",
+    "config": "baseline@ce87f8ae",
+    "at": "2026-12-07T23:37:01.927787+00:00"
+   }
+  ]
+ }
+}
+2026-12-08T00:17:43Z action=release to=candidate from=baseline
+conversation dd867871-2cc1-417e-824e-aff20b3950f6
+
+  · status: {"stage": "memory"}
+
+  · status: {"stage": "retrieval"}
+
+  · status: {"stage": "llm", "step": 1}
+Корзина на Team хранит удалённые файлы 30 дней [deleted_retention v2].
+  [completed] ttft=715ms sources=[{'document_id': 'deleted_retention', 'version': 2}]
+== before: active=candidate
+{
+ "deployed": {
+  "active": "candidate",
+  "config_version": "candidate@b0bcbbcc",
+  "prompt_version": "system_v2@e83c4b8d",
+  "tool_schema_version": "tools-v1@6f0ce508",
+  "index_version": "intfloat_multilingual_e5_large@a2441381",
+  "app_version": "5d0ca6b",
+  "model": "qwen3-8b"
+ },
+ "db": {
+  "conversations": 642,
+  "messages": 1318,
+  "requests_by_config": {
+   "baseline@ce87f8ae": 301,
+   "candidate@59f773c8": 63,
+   "candidate@81f957aa": 18,
+   "candidate@b0bcbbcc": 233,
+   "candidate@d8baf5e5": 18,
+   "candidate@e31f2d57": 27
+  },
+  "releases": [
+   {
+    "action": "start",
+    "config": "candidate@b0bcbbcc",
+    "at": "2026-12-08T00:17:41.859858+00:00"
+   },
+   {
+    "action": "start",
+    "config": "baseline@ce87f8ae",
+    "at": "2026-12-07T23:38:51.022266+00:00"
+   },
+   {
+    "action": "start",
+    "config": "baseline@ce87f8ae",
+    "at": "2026-12-07T23:37:01.927787+00:00"
+   }
+  ]
+ }
+}
+ Container nimbus-hw3-qdrant-1  Running
+ Container nimbus-hw3-postgres-1  Running
+ Container nimbus-hw3-domain-1  Recreate
+ Container nimbus-hw3-domain-1  Recreated
+ Container nimbus-hw3-app-1  Recreate
+ Container nimbus-hw3-app-1  Recreated
+ Container nimbus-hw3-postgres-1  Waiting
+ Container nimbus-hw3-postgres-1  Healthy
+ Container nimbus-hw3-domain-1  Starting
+ Container nimbus-hw3-domain-1  Started
+ Container nimbus-hw3-qdrant-1  Waiting
+ Container nimbus-hw3-domain-1  Waiting
+ Container nimbus-hw3-postgres-1  Waiting
+ Container nimbus-hw3-postgres-1  Healthy
+ Container nimbus-hw3-qdrant-1  Healthy
+ Container nimbus-hw3-domain-1  Healthy
+ Container nimbus-hw3-app-1  Starting
+ Container nimbus-hw3-app-1  Started
+ Container nimbus-hw3-domain-1  Waiting
+ Container nimbus-hw3-qdrant-1  Waiting
+ Container nimbus-hw3-app-1  Waiting
+ Container nimbus-hw3-postgres-1  Waiting
+ Container nimbus-hw3-postgres-1  Healthy
+ Container nimbus-hw3-domain-1  Healthy
+ Container nimbus-hw3-qdrant-1  Healthy
+ Container nimbus-hw3-app-1  Healthy
+== after: active=baseline
+{
+ "deployed": {
+  "active": "baseline",
+  "config_version": "baseline@ce87f8ae",
+  "prompt_version": "system_v1@50b42df1",
+  "tool_schema_version": "tools-v1@6f0ce508",
+  "index_version": "intfloat_multilingual_e5_large@a2441381",
+  "app_version": "5d0ca6b",
+  "model": "qwen3-8b"
+ },
+ "db": {
+  "conversations": 642,
+  "messages": 1318,
+  "requests_by_config": {
+   "baseline@ce87f8ae": 301,
+   "candidate@59f773c8": 63,
+   "candidate@81f957aa": 18,
+   "candidate@b0bcbbcc": 233,
+   "candidate@d8baf5e5": 18,
+   "candidate@e31f2d57": 27
+  },
+  "releases": [
+   {
+    "action": "start",
+    "config": "baseline@ce87f8ae",
+    "at": "2026-12-08T00:17:59.712912+00:00"
+   },
+   {
+    "action": "start",
+    "config": "candidate@b0bcbbcc",
+    "at": "2026-12-08T00:17:41.859858+00:00"
+   },
+   {
+    "action": "start",
+    "config": "baseline@ce87f8ae",
+    "at": "2026-12-07T23:38:51.022266+00:00"
+   }
+  ]
+ }
+}
+2026-12-08T00:17:43Z action=release to=candidate from=baseline
+2026-12-08T00:18:01Z action=rollback to=baseline from=candidate
+conversation 1532bf13-44d1-4459-8545-75632fc5cc1f
+
+  · status: {"stage": "memory"}
+
+  · status: {"stage": "retrieval"}
+
+  · status: {"stage": "llm", "step": 1}
+
+  · tool_call: {"name": "search_knowledge", "arguments": "{\"query\": \"хранение корзины Team\", \"top_k\": 4}"}
+
+  · tool_result: {"name": "search_knowledge", "status": "ok", "error_code": null}
+
+  · status: {"stage": "llm", "step": 2}
+Корзина на тарифе Team хранит удалённые файлы в течение 30 дней [document_id deleted_retention v2].
+  [completed] ttft=1500ms sources=[{'document_id': 'deleted_retention', 'version': 2}]
+   config_version   | count 
+--------------------+-------
+ baseline@ce87f8ae  |     2
+ candidate@b0bcbbcc |     1
+(2 rows)
+
+pipeline done Tue Dec  8 03:18:05 AM MSK 2026
+EXIT_CODE 0

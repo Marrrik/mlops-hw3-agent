@@ -1,0 +1,28 @@
+{
+  "run_id": "20261207T232659Z_54b8",
+  "config": "candidate",
+  "attempts": 3,
+  "case_files": {
+    "data/cases_dev.jsonl": "2bae653f0f15"
+  },
+  "cases": [
+    "dev-01",
+    "dev-03",
+    "dev-07",
+    "dev-08",
+    "dev-10",
+    "dev-24"
+  ],
+  "started_at": "2026-12-07T23:26:59.717864+00:00",
+  "deployed": {
+    "active": "baseline",
+    "config_version": "baseline@ce87f8ae",
+    "prompt_version": "system_v1@50b42df1",
+    "tool_schema_version": "tools-v1@6f0ce508",
+    "index_version": "intfloat_multilingual_e5_large@a2441381",
+    "app_version": "dev",
+    "model": "qwen3-8b"
+  },
+  "app_version": "dev",
+  "finished_at": "2026-12-07T23:27:23.622606+00:00"
+}

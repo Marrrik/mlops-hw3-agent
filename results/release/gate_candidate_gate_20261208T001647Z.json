@@ -1,0 +1,46 @@
+{
+  "run": "results/gate/candidate/gate_20261208T001647Z",
+  "config": "candidate",
+  "deployed": {
+    "active": "baseline",
+    "config_version": "baseline@ce87f8ae",
+    "prompt_version": "system_v1@50b42df1",
+    "tool_schema_version": "tools-v1@6f0ce508",
+    "index_version": "intfloat_multilingual_e5_large@a2441381",
+    "app_version": "dev",
+    "model": "qwen3-8b"
+  },
+  "allowed": true,
+  "results": [
+    {
+      "check": "functional invariants",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "check": "gate auto-pass rate",
+      "pass": true,
+      "detail": "1.00 >= 0.75"
+    },
+    {
+      "check": "p95 duration",
+      "pass": true,
+      "detail": "4189.1 ms"
+    },
+    {
+      "check": "p95 ttft",
+      "pass": true,
+      "detail": "2422.5 ms"
+    },
+    {
+      "check": "cost per request",
+      "pass": true,
+      "detail": "0.0002284 USD"
+    },
+    {
+      "check": "eval regression vs baseline",
+      "pass": true,
+      "detail": "baseline 0.829, candidate 0.768, drop 0.060"
+    }
+  ]
+}

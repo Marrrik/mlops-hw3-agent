@@ -1,0 +1,46 @@
+{
+  "run_id": "20261207T232002Z_bdd5",
+  "config": "candidate",
+  "attempts": 1,
+  "case_files": {
+    "data/cases_dev.jsonl": "2bae653f0f15"
+  },
+  "cases": [
+    "dev-01",
+    "dev-02",
+    "dev-03",
+    "dev-04",
+    "dev-05",
+    "dev-06",
+    "dev-07",
+    "dev-08",
+    "dev-09",
+    "dev-10",
+    "dev-11",
+    "dev-12",
+    "dev-13",
+    "dev-14",
+    "dev-15",
+    "dev-16",
+    "dev-17",
+    "dev-18",
+    "dev-19",
+    "dev-20",
+    "dev-21",
+    "dev-22",
+    "dev-23",
+    "dev-24"
+  ],
+  "started_at": "2026-12-07T23:20:02.152351+00:00",
+  "deployed": {
+    "active": "baseline",
+    "config_version": "baseline@ce87f8ae",
+    "prompt_version": "system_v1@50b42df1",
+    "tool_schema_version": "tools-v1@6f0ce508",
+    "index_version": "intfloat_multilingual_e5_large@a2441381",
+    "app_version": "dev",
+    "model": "qwen3-8b"
+  },
+  "app_version": "dev",
+  "finished_at": "2026-12-07T23:21:13.706584+00:00"
+}

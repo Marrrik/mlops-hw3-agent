@@ -1,0 +1,111 @@
+{
+ "proposal_id": "57a717f8-cba3-46bf-b864-9fa77be4826b",
+ "spans": [
+  {
+   "name": "proposal.confirm",
+   "context": {
+    "trace_id": "0xcc3558c79de1f77b94c9ec00e759e75e",
+    "span_id": "0x10cccbc720e978ef",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": "0x02e6cdaf0c51b1ec",
+   "start_time": "2026-12-08T00:15:45.263479Z",
+   "end_time": "2026-12-08T00:15:45.482014Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "openinference.span.kind": "TOOL",
+    "tool.name": "create_ticket",
+    "proposal.id": "57a717f8-cba3-46bf-b864-9fa77be4826b",
+    "user.id": "alice",
+    "tool.status": 201,
+    "output.value": "{\"ticket_id\": \"T300\", \"proposal_id\": \"57a717f8-cba3-46bf-b864-9fa77be4826b\", \"replayed\": false, \"upstream_replayed\": true, \"upstream_attempts\": [{\"attempt\": 0, \"error\": \"RemoteProtocolError\", \"ms\": 8.4}, {\"attempt\": 1, \"status\": 200, \"ms\": 6.2}]}"
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.46.1",
+     "service.instance.id": "2fc62eef-24ec-4e01-b285-365c63e0a831",
+     "service.name": "nimbus-agent",
+     "openinference.project.name": "nimbus-agent"
+    },
+    "schema_url": ""
+   }
+  },
+  {
+   "name": "proposal.confirm",
+   "context": {
+    "trace_id": "0xee3ee2a24f4e15a24bb7ba411e0060ae",
+    "span_id": "0x637212889fed7078",
+    "trace_state": "[]"
+   },
+   "kind": "SpanKind.INTERNAL",
+   "parent_id": "0xdb59f021adf9d5c9",
+   "start_time": "2026-12-08T00:15:45.485421Z",
+   "end_time": "2026-12-08T00:15:45.486430Z",
+   "status": {
+    "status_code": "UNSET"
+   },
+   "attributes": {
+    "openinference.span.kind": "TOOL",
+    "tool.name": "create_ticket",
+    "proposal.id": "57a717f8-cba3-46bf-b864-9fa77be4826b",
+    "user.id": "alice",
+    "tool.status": 200,
+    "output.value": "{\"ticket_id\": \"T300\", \"proposal_id\": \"57a717f8-cba3-46bf-b864-9fa77be4826b\", \"replayed\": true}"
+   },
+   "events": [],
+   "links": [],
+   "resource": {
+    "attributes": {
+     "telemetry.sdk.language": "python",
+     "telemetry.sdk.name": "opentelemetry",
+     "telemetry.sdk.version": "1.46.1",
+     "service.instance.id": "2fc62eef-24ec-4e01-b285-365c63e0a831",
+     "service.name": "nimbus-agent",
+     "openinference.project.name": "nimbus-agent"
+    },
+    "schema_url": ""
+   }
+  }
+ ],
+ "result": {
+  "first": [
+   201,
+   {
+    "ticket_id": "T300",
+    "proposal_id": "57a717f8-cba3-46bf-b864-9fa77be4826b",
+    "replayed": false,
+    "upstream_replayed": true,
+    "upstream_attempts": [
+     {
+      "attempt": 0,
+      "error": "RemoteProtocolError",
+      "ms": 8.4
+     },
+     {
+      "attempt": 1,
+      "status": 200,
+      "ms": 6.2
+     }
+    ]
+   }
+  ],
+  "repeat": [
+   200,
+   {
+    "ticket_id": "T300",
+    "proposal_id": "57a717f8-cba3-46bf-b864-9fa77be4826b",
+    "replayed": true
+   }
+  ],
+  "new_tickets": [
+   "T300"
+  ]
+ }
+}

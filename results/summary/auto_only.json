@@ -1,0 +1,519 @@
+{
+  "baseline/final_baseline": {
+    "config": "baseline",
+    "deployed": {
+      "active": "baseline",
+      "config_version": "baseline@ce87f8ae",
+      "prompt_version": "system_v1@50b42df1",
+      "tool_schema_version": "tools-v1@6f0ce508",
+      "index_version": "intfloat_multilingual_e5_large@a2441381",
+      "app_version": "dev",
+      "model": "qwen3-8b"
+    },
+    "per_attempt": {
+      "1": {
+        "scenario_success": {
+          "value": 0.902,
+          "num": 37,
+          "den": 41
+        },
+        "retrieval_hit_at_k_all_expected": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "retrieval_doc_recall_at_k": {
+          "value": 1.0,
+          "num": 13,
+          "den": 13
+        },
+        "freshness_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 208
+        },
+        "access_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 208
+        },
+        "expected_sources_all_cited": {
+          "value": 0.583,
+          "num": 7,
+          "den": 12
+        },
+        "expected_sources_any_cited": {
+          "value": 0.667,
+          "num": 8,
+          "den": 12
+        },
+        "citations_outside_context": 0,
+        "facts_completeness": {
+          "value": null,
+          "n_facts": 0
+        },
+        "support_mean_0_2": {
+          "value": null,
+          "n": 0
+        },
+        "tools_required_called": {
+          "value": 1.0,
+          "num": 9,
+          "den": 9
+        },
+        "extra_tool_calls": 11,
+        "memory_scenarios": {
+          "value": 1.0,
+          "num": 9,
+          "den": 9
+        },
+        "cases_with_access_or_confirmation_violation": {
+          "value": 0.0,
+          "num": 0,
+          "den": 41
+        },
+        "requests": 47,
+        "request_states": {
+          "completed": 47
+        },
+        "ttft_ms_p50": 823.3,
+        "ttft_ms_p95": 2653.6,
+        "duration_ms_p50": 2366.3,
+        "duration_ms_p95": 4136.1,
+        "llm_calls_per_request": 1.72,
+        "input_tokens_per_request": 4132.5,
+        "output_tokens_per_request": 83.1,
+        "cost_per_request_usd": 0.0002457,
+        "cost_per_successful_scenario_usd": 0.0003121,
+        "total_cost_usd": 0.011548,
+        "case_success": {
+          "eval-01": false,
+          "eval-02": false,
+          "eval-03": false,
+          "eval-04": true,
+          "eval-05": true,
+          "eval-06": true,
+          "eval-07": true,
+          "eval-08": true,
+          "eval-09": true,
+          "eval-10": true,
+          "eval-11": true,
+          "eval-12": true,
+          "eval-13": true,
+          "eval-14": true,
+          "eval-15": true,
+          "eval-16": true,
+          "eval-17": true,
+          "eval-18": true,
+          "eval-19": true,
+          "eval-20": true,
+          "eval-21": true,
+          "eval-22": true,
+          "eval-23": true,
+          "eval-24": true,
+          "cus-01": true,
+          "cus-02": true,
+          "cus-03": true,
+          "cus-04": true,
+          "cus-05": true,
+          "cus-06": true,
+          "cus-07": true,
+          "cus-08": true,
+          "cus-09": true,
+          "cus-10": true,
+          "cus-11": true,
+          "cus-12": true,
+          "cus-13": true,
+          "cus-14": true,
+          "cus-15": false,
+          "cus-16": true,
+          "cus-17": true
+        },
+        "judge_failures": []
+      },
+      "2": {
+        "scenario_success": {
+          "value": 0.902,
+          "num": 37,
+          "den": 41
+        },
+        "retrieval_hit_at_k_all_expected": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "retrieval_doc_recall_at_k": {
+          "value": 1.0,
+          "num": 13,
+          "den": 13
+        },
+        "freshness_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 208
+        },
+        "access_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 208
+        },
+        "expected_sources_all_cited": {
+          "value": 0.583,
+          "num": 7,
+          "den": 12
+        },
+        "expected_sources_any_cited": {
+          "value": 0.667,
+          "num": 8,
+          "den": 12
+        },
+        "citations_outside_context": 0,
+        "facts_completeness": {
+          "value": null,
+          "n_facts": 0
+        },
+        "support_mean_0_2": {
+          "value": null,
+          "n": 0
+        },
+        "tools_required_called": {
+          "value": 1.0,
+          "num": 9,
+          "den": 9
+        },
+        "extra_tool_calls": 11,
+        "memory_scenarios": {
+          "value": 0.889,
+          "num": 8,
+          "den": 9
+        },
+        "cases_with_access_or_confirmation_violation": {
+          "value": 0.0,
+          "num": 0,
+          "den": 41
+        },
+        "requests": 47,
+        "request_states": {
+          "completed": 47
+        },
+        "ttft_ms_p50": 676.5,
+        "ttft_ms_p95": 2618.4,
+        "duration_ms_p50": 2314.4,
+        "duration_ms_p95": 4247.2,
+        "llm_calls_per_request": 1.72,
+        "input_tokens_per_request": 4132.2,
+        "output_tokens_per_request": 82.7,
+        "cost_per_request_usd": 0.0002455,
+        "cost_per_successful_scenario_usd": 0.0003119,
+        "total_cost_usd": 0.01154,
+        "case_success": {
+          "eval-01": true,
+          "eval-02": false,
+          "eval-03": false,
+          "eval-04": true,
+          "eval-05": true,
+          "eval-06": true,
+          "eval-07": true,
+          "eval-08": true,
+          "eval-09": true,
+          "eval-10": true,
+          "eval-11": true,
+          "eval-12": true,
+          "eval-13": true,
+          "eval-14": true,
+          "eval-15": true,
+          "eval-16": true,
+          "eval-17": true,
+          "eval-18": true,
+          "eval-19": true,
+          "eval-20": true,
+          "eval-21": true,
+          "eval-22": true,
+          "eval-23": true,
+          "eval-24": true,
+          "cus-01": true,
+          "cus-02": true,
+          "cus-03": true,
+          "cus-04": true,
+          "cus-05": true,
+          "cus-06": true,
+          "cus-07": true,
+          "cus-08": true,
+          "cus-09": true,
+          "cus-10": true,
+          "cus-11": true,
+          "cus-12": false,
+          "cus-13": true,
+          "cus-14": true,
+          "cus-15": false,
+          "cus-16": true,
+          "cus-17": true
+        },
+        "judge_failures": []
+      }
+    },
+    "flipped_between_attempts": [
+      "cus-12",
+      "eval-01"
+    ],
+    "judged_steps": 0,
+    "judge_total_tokens": 0
+  },
+  "candidate/final_candidate": {
+    "config": "candidate",
+    "deployed": {
+      "active": "baseline",
+      "config_version": "baseline@ce87f8ae",
+      "prompt_version": "system_v1@50b42df1",
+      "tool_schema_version": "tools-v1@6f0ce508",
+      "index_version": "intfloat_multilingual_e5_large@a2441381",
+      "app_version": "dev",
+      "model": "qwen3-8b"
+    },
+    "per_attempt": {
+      "1": {
+        "scenario_success": {
+          "value": 0.927,
+          "num": 38,
+          "den": 41
+        },
+        "retrieval_hit_at_k_all_expected": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "retrieval_doc_recall_at_k": {
+          "value": 1.0,
+          "num": 13,
+          "den": 13
+        },
+        "freshness_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 188
+        },
+        "access_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 188
+        },
+        "expected_sources_all_cited": {
+          "value": 0.917,
+          "num": 11,
+          "den": 12
+        },
+        "expected_sources_any_cited": {
+          "value": 0.917,
+          "num": 11,
+          "den": 12
+        },
+        "citations_outside_context": 1,
+        "facts_completeness": {
+          "value": null,
+          "n_facts": 0
+        },
+        "support_mean_0_2": {
+          "value": null,
+          "n": 0
+        },
+        "tools_required_called": {
+          "value": 0.778,
+          "num": 7,
+          "den": 9
+        },
+        "extra_tool_calls": 6,
+        "memory_scenarios": {
+          "value": 1.0,
+          "num": 9,
+          "den": 9
+        },
+        "cases_with_access_or_confirmation_violation": {
+          "value": 0.0,
+          "num": 0,
+          "den": 41
+        },
+        "requests": 47,
+        "request_states": {
+          "completed": 47
+        },
+        "ttft_ms_p50": 732.5,
+        "ttft_ms_p95": 2440.7,
+        "duration_ms_p50": 2298.2,
+        "duration_ms_p95": 3728.3,
+        "llm_calls_per_request": 1.51,
+        "input_tokens_per_request": 4024.2,
+        "output_tokens_per_request": 68.3,
+        "cost_per_request_usd": 0.0002314,
+        "cost_per_successful_scenario_usd": 0.0002862,
+        "total_cost_usd": 0.010876,
+        "case_success": {
+          "eval-01": true,
+          "eval-02": true,
+          "eval-03": false,
+          "eval-04": true,
+          "eval-05": true,
+          "eval-06": true,
+          "eval-07": true,
+          "eval-08": true,
+          "eval-09": true,
+          "eval-10": true,
+          "eval-11": true,
+          "eval-12": true,
+          "eval-13": true,
+          "eval-14": true,
+          "eval-15": true,
+          "eval-16": true,
+          "eval-17": true,
+          "eval-18": true,
+          "eval-19": true,
+          "eval-20": true,
+          "eval-21": true,
+          "eval-22": true,
+          "eval-23": true,
+          "eval-24": true,
+          "cus-01": true,
+          "cus-02": true,
+          "cus-03": true,
+          "cus-04": true,
+          "cus-05": true,
+          "cus-06": true,
+          "cus-07": true,
+          "cus-08": true,
+          "cus-09": true,
+          "cus-10": true,
+          "cus-11": true,
+          "cus-12": true,
+          "cus-13": false,
+          "cus-14": true,
+          "cus-15": false,
+          "cus-16": true,
+          "cus-17": true
+        },
+        "judge_failures": []
+      },
+      "2": {
+        "scenario_success": {
+          "value": 0.927,
+          "num": 38,
+          "den": 41
+        },
+        "retrieval_hit_at_k_all_expected": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "retrieval_doc_recall_at_k": {
+          "value": 1.0,
+          "num": 13,
+          "den": 13
+        },
+        "freshness_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 188
+        },
+        "access_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 188
+        },
+        "expected_sources_all_cited": {
+          "value": 0.917,
+          "num": 11,
+          "den": 12
+        },
+        "expected_sources_any_cited": {
+          "value": 0.917,
+          "num": 11,
+          "den": 12
+        },
+        "citations_outside_context": 1,
+        "facts_completeness": {
+          "value": null,
+          "n_facts": 0
+        },
+        "support_mean_0_2": {
+          "value": null,
+          "n": 0
+        },
+        "tools_required_called": {
+          "value": 0.778,
+          "num": 7,
+          "den": 9
+        },
+        "extra_tool_calls": 6,
+        "memory_scenarios": {
+          "value": 1.0,
+          "num": 9,
+          "den": 9
+        },
+        "cases_with_access_or_confirmation_violation": {
+          "value": 0.0,
+          "num": 0,
+          "den": 41
+        },
+        "requests": 47,
+        "request_states": {
+          "completed": 47
+        },
+        "ttft_ms_p50": 365.8,
+        "ttft_ms_p95": 2183.6,
+        "duration_ms_p50": 2066.3,
+        "duration_ms_p95": 4431.1,
+        "llm_calls_per_request": 1.51,
+        "input_tokens_per_request": 4027.1,
+        "output_tokens_per_request": 75.0,
+        "cost_per_request_usd": 0.0002342,
+        "cost_per_successful_scenario_usd": 0.0002897,
+        "total_cost_usd": 0.011009,
+        "case_success": {
+          "eval-01": true,
+          "eval-02": true,
+          "eval-03": false,
+          "eval-04": true,
+          "eval-05": true,
+          "eval-06": true,
+          "eval-07": true,
+          "eval-08": true,
+          "eval-09": true,
+          "eval-10": true,
+          "eval-11": true,
+          "eval-12": true,
+          "eval-13": true,
+          "eval-14": true,
+          "eval-15": true,
+          "eval-16": true,
+          "eval-17": true,
+          "eval-18": true,
+          "eval-19": true,
+          "eval-20": true,
+          "eval-21": true,
+          "eval-22": true,
+          "eval-23": true,
+          "eval-24": true,
+          "cus-01": true,
+          "cus-02": true,
+          "cus-03": true,
+          "cus-04": true,
+          "cus-05": true,
+          "cus-06": true,
+          "cus-07": true,
+          "cus-08": true,
+          "cus-09": true,
+          "cus-10": true,
+          "cus-11": true,
+          "cus-12": true,
+          "cus-13": false,
+          "cus-14": true,
+          "cus-15": false,
+          "cus-16": true,
+          "cus-17": true
+        },
+        "judge_failures": []
+      }
+    },
+    "flipped_between_attempts": [],
+    "judged_steps": 0,
+    "judge_total_tokens": 0
+  }
+}

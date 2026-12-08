@@ -79,7 +79,7 @@ docker compose --profile tools run --rm --no-deps tools python -m nimbus.ops.see
 cli --user alice ask "Есть ли клиент NimbusDesk для Linux?"
 make seed      # вернуть исходный корпус
 ```
-Ожидается: ответ ссылается на `[linux_client v2]`, фрагменты v1 помечены `active=false` и в поиск не попадают; повторный `seed` того же файла не меняет число точек в Qdrant.
+Ожидается: ответ ссылается на `[linux_client v2]`, фрагменты v1 помечены `active=false` и в поиск не попадают. Повторный `seed` того же файла не меняет число точек в Qdrant.
 
 ## 8. Сравнение конфигураций и откат
 
@@ -89,4 +89,4 @@ cli --user alice ask "Сколько дней хранится корзина н
 make rollback                     # возврат к baseline, диалоги на месте
 docker compose exec postgres psql -U nimbus -d agent -c "select config_version, count(*) from requests group by 1"
 ```
-Ожидается: запросы после релиза записаны с `candidate@...`, после отката снова `baseline@...`; число диалогов и сообщений не уменьшилось. Сравнение метрик: `results/summary/final_eval.md`.
+Ожидается: запросы после релиза записаны с `candidate@...`, после отката снова `baseline@...`, число диалогов и сообщений не уменьшилось. Так это прошло у нас: `results/release/post_eval_demos.log`. Сравнение метрик: `results/summary/final_eval.md`.

@@ -32,7 +32,7 @@
 git clone <repo> && cd mlops-hw3
 make env          # создаёт .env со случайными секретами (существующий .env не трогает)
 # в .env указать LLM_BASE_URL и LLM_API_KEY своей модели
-make up           # сборка и запуск; первый старт скачивает multilingual-e5-large (~2,2 ГБ) в том models
+make up           # сборка и запуск, первый старт скачивает multilingual-e5-large (~2,2 ГБ) в том models
 make seed         # индексирует корпус и загружает начальное состояние NimbusDesk
 make health       # приложение и зависимости, отдельной строкой доступность LLM
 make test         # автотесты на имитаторе LLM, без платных вызовов и без GPU
@@ -44,8 +44,8 @@ make clean        # удалить данные этого проекта (см.
 
 | Команда | Что делает |
 |---|---|
-| `make up` | собирает образ и поднимает postgres, qdrant, phoenix, domain, app; ждёт healthcheck; данные в именованных томах сохраняются |
-| `make health` | `/health/deps` приложения: postgres, qdrant, domain, версия индекса; отдельно LLM (`/models` провайдера) и Phoenix |
+| `make up` | собирает образ, поднимает postgres, qdrant, phoenix, domain, app и ждёт healthcheck. Данные в именованных томах сохраняются |
+| `make health` | `/health/deps` приложения: postgres, qdrant, domain, версия индекса. Отдельной строкой LLM (`/models` провайдера) и Phoenix |
 | `make seed` | индексация `data/knowledge.jsonl` и загрузка `service_state.json` в пространство `default`. Повтор не создаёт дубликатов: id фрагмента `document:vN:cK`, upsert. Созданные позже обращения не трогаются |
 | `make test` | pytest внутри контейнера: приложение, домен и имитатор LLM поднимаются в процессе теста, Postgres и Qdrant берутся из compose, но в отдельных схемах и коллекциях с уникальным префиксом, которые удаляются в конце |
 | `make eval CONFIG=x` | `data/cases_eval.jsonl` и `data/custom/cases_custom.jsonl`, по 2 попытки, каждый сценарий в новом изолированном пространстве |
@@ -62,8 +62,8 @@ make clean        # удалить данные этого проекта (см.
 Мы использовали Qwen3-8B в режиме без рассуждений (`chat_template_kwargs.enable_thinking=false`) на vLLM 0.19.1.
 
 Профиль собственного сервера (`docker compose --profile llm up -d vllm`, или `make llm-up`):
-- GPU NVIDIA с 24 ГБ свободной памяти и выше (веса bf16 около 16,4 ГБ плюс KV-кэш). Мы запускали на слайсе A100 MIG 3g.40gb с `--gpu-memory-utilization 0.6`;
-- веса Qwen/Qwen3-8B в каталоге `LLM_WEIGHTS_DIR` (по умолчанию `./weights/Qwen3-8B`, скачиваются `huggingface-cli download Qwen/Qwen3-8B --local-dir weights/Qwen3-8B`);
+- GPU NVIDIA с 24 ГБ свободной памяти и выше (веса bf16 около 16,4 ГБ плюс KV-кэш). Мы запускали на слайсе A100 MIG 3g.40gb с `--gpu-memory-utilization 0.6`.
+- Веса Qwen/Qwen3-8B в каталоге `LLM_WEIGHTS_DIR` (по умолчанию `./weights/Qwen3-8B`, скачиваются `huggingface-cli download Qwen/Qwen3-8B --local-dir weights/Qwen3-8B`).
 - в `.env`: `LLM_BASE_URL=http://vllm:8000/v1`, `LLM_API_KEY` любой, он же передаётся vLLM как `--api-key`.
 
 На нашем стенде vLLM той же версии и с теми же аргументами запущен из виртуального окружения на хосте (`scripts/run_vllm_host.sh`), потому что GPU общий. Приложение обращается к нему через `host.docker.internal:8100`.
@@ -78,7 +78,7 @@ make clean        # удалить данные этого проекта (см.
 |---|---|---|
 | POST | `/v1/conversations` | новый диалог |
 | GET | `/v1/conversations`, `/v1/conversations/{id}/messages` | свои диалоги и история (только завершённые реплики) |
-| POST | `/v1/conversations/{id}/messages` | сообщение, ответ потоком SSE; тело `{"text": ..., "idempotency_key": ...}` |
+| POST | `/v1/conversations/{id}/messages` | сообщение, ответ потоком SSE, тело `{"text": ..., "idempotency_key": ...}` |
 | GET / POST | `/v1/requests/{id}`, `/v1/requests/{id}/cancel` | состояние запроса, отмена |
 | GET | `/v1/conversations/{id}/proposals` | предложения обращений в диалоге |
 | POST | `/v1/proposals/{id}/confirm` | подтверждение `{"content_sha256": ..., "idempotency_key": ...}` |
@@ -105,7 +105,7 @@ make clean        # удалить данные этого проекта (см.
 
 ## Результаты
 
-- `results/eval/<config>/<run>/cases.jsonl`: каждая попытка каждого сценария, шаги, инструменты, найденные документы, проверки; `judgments.jsonl`: оценки судьи.
+- `results/eval/<config>/<run>/cases.jsonl`: каждая попытка каждого сценария, шаги, инструменты, найденные документы, проверки. Рядом `judgments.jsonl` с оценками судьи.
 - `results/summary/*.md|json`: сводные метрики с числителями и знаменателями.
 - `results/load/<config>/c<N>_*.jsonl`: все измерения нагрузки, `*_summary.json`: p50/p95, доля успеха, пропускная способность.
 - `results/traces/*.json`: экспорт выбранных трасс.

@@ -1,0 +1,154 @@
+# ts 1796686933.479227718
+vllm:num_requests_running{engine="0",model_name="qwen3-8b"} 0.0
+vllm:num_requests_waiting{engine="0",model_name="qwen3-8b"} 0.0
+vllm:kv_cache_usage_perc{engine="0",model_name="qwen3-8b"} 0.0
+vllm:prompt_tokens_total{engine="0",model_name="qwen3-8b"} 1.872648e+06
+vllm:generation_tokens_total{engine="0",model_name="qwen3-8b"} 39721.0
+vllm:request_success_total{engine="0",finished_reason="stop",model_name="qwen3-8b"} 741.0
+vllm:request_success_total{engine="0",finished_reason="length",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="abort",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="error",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="repetition",model_name="qwen3-8b"} 0.0
+# ts 1796686935.504436670
+vllm:num_requests_running{engine="0",model_name="qwen3-8b"} 2.0
+vllm:num_requests_waiting{engine="0",model_name="qwen3-8b"} 0.0
+vllm:kv_cache_usage_perc{engine="0",model_name="qwen3-8b"} 0.058694287507846776
+vllm:prompt_tokens_total{engine="0",model_name="qwen3-8b"} 1.877666e+06
+vllm:generation_tokens_total{engine="0",model_name="qwen3-8b"} 39730.0
+vllm:request_success_total{engine="0",finished_reason="stop",model_name="qwen3-8b"} 741.0
+vllm:request_success_total{engine="0",finished_reason="length",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="abort",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="error",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="repetition",model_name="qwen3-8b"} 0.0
+# ts 1796686937.537185357
+vllm:num_requests_running{engine="0",model_name="qwen3-8b"} 7.0
+vllm:num_requests_waiting{engine="0",model_name="qwen3-8b"} 0.0
+vllm:kv_cache_usage_perc{engine="0",model_name="qwen3-8b"} 0.11864406779661019
+vllm:prompt_tokens_total{engine="0",model_name="qwen3-8b"} 1.89045e+06
+vllm:generation_tokens_total{engine="0",model_name="qwen3-8b"} 39776.0
+vllm:request_success_total{engine="0",finished_reason="stop",model_name="qwen3-8b"} 742.0
+vllm:request_success_total{engine="0",finished_reason="length",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="abort",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="error",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="repetition",model_name="qwen3-8b"} 0.0
+# ts 1796686939.552586314
+vllm:num_requests_running{engine="0",model_name="qwen3-8b"} 7.0
+vllm:num_requests_waiting{engine="0",model_name="qwen3-8b"} 0.0
+vllm:kv_cache_usage_perc{engine="0",model_name="qwen3-8b"} 0.11864406779661019
+vllm:prompt_tokens_total{engine="0",model_name="qwen3-8b"} 1.89045e+06
+vllm:generation_tokens_total{engine="0",model_name="qwen3-8b"} 39776.0
+vllm:request_success_total{engine="0",finished_reason="stop",model_name="qwen3-8b"} 742.0
+vllm:request_success_total{engine="0",finished_reason="length",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="abort",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="error",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="repetition",model_name="qwen3-8b"} 0.0
+# ts 1796686941.566807957
+vllm:num_requests_running{engine="0",model_name="qwen3-8b"} 7.0
+vllm:num_requests_waiting{engine="0",model_name="qwen3-8b"} 0.0
+vllm:kv_cache_usage_perc{engine="0",model_name="qwen3-8b"} 0.11864406779661019
+vllm:prompt_tokens_total{engine="0",model_name="qwen3-8b"} 1.89045e+06
+vllm:generation_tokens_total{engine="0",model_name="qwen3-8b"} 39776.0
+vllm:request_success_total{engine="0",finished_reason="stop",model_name="qwen3-8b"} 742.0
+vllm:request_success_total{engine="0",finished_reason="length",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="abort",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="error",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="repetition",model_name="qwen3-8b"} 0.0
+# ts 1796686943.582035177
+vllm:num_requests_running{engine="0",model_name="qwen3-8b"} 7.0
+vllm:num_requests_waiting{engine="0",model_name="qwen3-8b"} 0.0
+vllm:kv_cache_usage_perc{engine="0",model_name="qwen3-8b"} 0.11864406779661019
+vllm:prompt_tokens_total{engine="0",model_name="qwen3-8b"} 1.89045e+06
+vllm:generation_tokens_total{engine="0",model_name="qwen3-8b"} 39776.0
+vllm:request_success_total{engine="0",finished_reason="stop",model_name="qwen3-8b"} 742.0
+vllm:request_success_total{engine="0",finished_reason="length",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="abort",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="error",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="repetition",model_name="qwen3-8b"} 0.0
+# ts 1796686945.597486908
+vllm:num_requests_running{engine="0",model_name="qwen3-8b"} 8.0
+vllm:num_requests_waiting{engine="0",model_name="qwen3-8b"} 0.0
+vllm:kv_cache_usage_perc{engine="0",model_name="qwen3-8b"} 0.12052730696798497
+vllm:prompt_tokens_total{engine="0",model_name="qwen3-8b"} 1.895523e+06
+vllm:generation_tokens_total{engine="0",model_name="qwen3-8b"} 39839.0
+vllm:request_success_total{engine="0",finished_reason="stop",model_name="qwen3-8b"} 742.0
+vllm:request_success_total{engine="0",finished_reason="length",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="abort",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="error",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="repetition",model_name="qwen3-8b"} 0.0
+# ts 1796686947.614238894
+vllm:num_requests_running{engine="0",model_name="qwen3-8b"} 2.0
+vllm:num_requests_waiting{engine="0",model_name="qwen3-8b"} 0.0
+vllm:kv_cache_usage_perc{engine="0",model_name="qwen3-8b"} 0.08600125549278093
+vllm:prompt_tokens_total{engine="0",model_name="qwen3-8b"} 1.909167e+06
+vllm:generation_tokens_total{engine="0",model_name="qwen3-8b"} 40072.0
+vllm:request_success_total{engine="0",finished_reason="stop",model_name="qwen3-8b"} 753.0
+vllm:request_success_total{engine="0",finished_reason="length",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="abort",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="error",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="repetition",model_name="qwen3-8b"} 0.0
+# ts 1796686949.628899759
+vllm:num_requests_running{engine="0",model_name="qwen3-8b"} 8.0
+vllm:num_requests_waiting{engine="0",model_name="qwen3-8b"} 0.0
+vllm:kv_cache_usage_perc{engine="0",model_name="qwen3-8b"} 0.12115505335844323
+vllm:prompt_tokens_total{engine="0",model_name="qwen3-8b"} 1.931981e+06
+vllm:generation_tokens_total{engine="0",model_name="qwen3-8b"} 40183.0
+vllm:request_success_total{engine="0",finished_reason="stop",model_name="qwen3-8b"} 757.0
+vllm:request_success_total{engine="0",finished_reason="length",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="abort",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="error",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="repetition",model_name="qwen3-8b"} 0.0
+# ts 1796686951.656063582
+vllm:num_requests_running{engine="0",model_name="qwen3-8b"} 7.0
+vllm:num_requests_waiting{engine="0",model_name="qwen3-8b"} 0.0
+vllm:kv_cache_usage_perc{engine="0",model_name="qwen3-8b"} 0.11644695543000627
+vllm:prompt_tokens_total{engine="0",model_name="qwen3-8b"} 1.960532e+06
+vllm:generation_tokens_total{engine="0",model_name="qwen3-8b"} 40573.0
+vllm:request_success_total{engine="0",finished_reason="stop",model_name="qwen3-8b"} 768.0
+vllm:request_success_total{engine="0",finished_reason="length",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="abort",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="error",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="repetition",model_name="qwen3-8b"} 0.0
+# ts 1796686953.695510709
+vllm:num_requests_running{engine="0",model_name="qwen3-8b"} 7.0
+vllm:num_requests_waiting{engine="0",model_name="qwen3-8b"} 0.0
+vllm:kv_cache_usage_perc{engine="0",model_name="qwen3-8b"} 0.11801632140615193
+vllm:prompt_tokens_total{engine="0",model_name="qwen3-8b"} 1.989377e+06
+vllm:generation_tokens_total{engine="0",model_name="qwen3-8b"} 40904.0
+vllm:request_success_total{engine="0",finished_reason="stop",model_name="qwen3-8b"} 779.0
+vllm:request_success_total{engine="0",finished_reason="length",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="abort",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="error",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="repetition",model_name="qwen3-8b"} 0.0
+# ts 1796686955.740260424
+vllm:num_requests_running{engine="0",model_name="qwen3-8b"} 7.0
+vllm:num_requests_waiting{engine="0",model_name="qwen3-8b"} 0.0
+vllm:kv_cache_usage_perc{engine="0",model_name="qwen3-8b"} 0.1261770244821092
+vllm:prompt_tokens_total{engine="0",model_name="qwen3-8b"} 2.020715e+06
+vllm:generation_tokens_total{engine="0",model_name="qwen3-8b"} 41256.0
+vllm:request_success_total{engine="0",finished_reason="stop",model_name="qwen3-8b"} 792.0
+vllm:request_success_total{engine="0",finished_reason="length",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="abort",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="error",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="repetition",model_name="qwen3-8b"} 0.0
+# ts 1796686957.780974469
+vllm:num_requests_running{engine="0",model_name="qwen3-8b"} 4.0
+vllm:num_requests_waiting{engine="0",model_name="qwen3-8b"} 0.0
+vllm:kv_cache_usage_perc{engine="0",model_name="qwen3-8b"} 0.09698681732580039
+vllm:prompt_tokens_total{engine="0",model_name="qwen3-8b"} 2.044548e+06
+vllm:generation_tokens_total{engine="0",model_name="qwen3-8b"} 41560.0
+vllm:request_success_total{engine="0",finished_reason="stop",model_name="qwen3-8b"} 803.0
+vllm:request_success_total{engine="0",finished_reason="length",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="abort",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="error",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="repetition",model_name="qwen3-8b"} 0.0
+# ts 1796686959.794934760
+vllm:num_requests_running{engine="0",model_name="qwen3-8b"} 1.0
+vllm:num_requests_waiting{engine="0",model_name="qwen3-8b"} 0.0
+vllm:kv_cache_usage_perc{engine="0",model_name="qwen3-8b"} 0.05524168236032645
+vllm:prompt_tokens_total{engine="0",model_name="qwen3-8b"} 2.047296e+06
+vllm:generation_tokens_total{engine="0",model_name="qwen3-8b"} 41673.0
+vllm:request_success_total{engine="0",finished_reason="stop",model_name="qwen3-8b"} 807.0
+vllm:request_success_total{engine="0",finished_reason="length",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="abort",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="error",model_name="qwen3-8b"} 0.0
+vllm:request_success_total{engine="0",finished_reason="repetition",model_name="qwen3-8b"} 0.0

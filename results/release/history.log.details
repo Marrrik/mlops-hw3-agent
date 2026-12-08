@@ -1,0 +1,160 @@
+{
+ "deployed": {
+  "active": "baseline",
+  "config_version": "baseline@ce87f8ae",
+  "prompt_version": "system_v1@50b42df1",
+  "tool_schema_version": "tools-v1@6f0ce508",
+  "index_version": "intfloat_multilingual_e5_large@a2441381",
+  "app_version": "dev",
+  "model": "qwen3-8b"
+ },
+ "db": {
+  "conversations": 641,
+  "messages": 1316,
+  "requests_by_config": {
+   "baseline@ce87f8ae": 301,
+   "candidate@59f773c8": 63,
+   "candidate@81f957aa": 18,
+   "candidate@b0bcbbcc": 232,
+   "candidate@d8baf5e5": 18,
+   "candidate@e31f2d57": 27
+  },
+  "releases": [
+   {
+    "action": "start",
+    "config": "baseline@ce87f8ae",
+    "at": "2026-12-07T23:38:51.022266+00:00"
+   },
+   {
+    "action": "start",
+    "config": "baseline@ce87f8ae",
+    "at": "2026-12-07T23:37:01.927787+00:00"
+   },
+   {
+    "action": "start",
+    "config": "baseline@ce87f8ae",
+    "at": "2026-12-07T23:34:58.777247+00:00"
+   }
+  ]
+ }
+}
+{
+ "deployed": {
+  "active": "candidate",
+  "config_version": "candidate@b0bcbbcc",
+  "prompt_version": "system_v2@e83c4b8d",
+  "tool_schema_version": "tools-v1@6f0ce508",
+  "index_version": "intfloat_multilingual_e5_large@a2441381",
+  "app_version": "5d0ca6b",
+  "model": "qwen3-8b"
+ },
+ "db": {
+  "conversations": 641,
+  "messages": 1316,
+  "requests_by_config": {
+   "baseline@ce87f8ae": 301,
+   "candidate@59f773c8": 63,
+   "candidate@81f957aa": 18,
+   "candidate@b0bcbbcc": 232,
+   "candidate@d8baf5e5": 18,
+   "candidate@e31f2d57": 27
+  },
+  "releases": [
+   {
+    "action": "start",
+    "config": "candidate@b0bcbbcc",
+    "at": "2026-12-08T00:17:41.859858+00:00"
+   },
+   {
+    "action": "start",
+    "config": "baseline@ce87f8ae",
+    "at": "2026-12-07T23:38:51.022266+00:00"
+   },
+   {
+    "action": "start",
+    "config": "baseline@ce87f8ae",
+    "at": "2026-12-07T23:37:01.927787+00:00"
+   }
+  ]
+ }
+}
+{
+ "deployed": {
+  "active": "candidate",
+  "config_version": "candidate@b0bcbbcc",
+  "prompt_version": "system_v2@e83c4b8d",
+  "tool_schema_version": "tools-v1@6f0ce508",
+  "index_version": "intfloat_multilingual_e5_large@a2441381",
+  "app_version": "5d0ca6b",
+  "model": "qwen3-8b"
+ },
+ "db": {
+  "conversations": 642,
+  "messages": 1318,
+  "requests_by_config": {
+   "baseline@ce87f8ae": 301,
+   "candidate@59f773c8": 63,
+   "candidate@81f957aa": 18,
+   "candidate@b0bcbbcc": 233,
+   "candidate@d8baf5e5": 18,
+   "candidate@e31f2d57": 27
+  },
+  "releases": [
+   {
+    "action": "start",
+    "config": "candidate@b0bcbbcc",
+    "at": "2026-12-08T00:17:41.859858+00:00"
+   },
+   {
+    "action": "start",
+    "config": "baseline@ce87f8ae",
+    "at": "2026-12-07T23:38:51.022266+00:00"
+   },
+   {
+    "action": "start",
+    "config": "baseline@ce87f8ae",
+    "at": "2026-12-07T23:37:01.927787+00:00"
+   }
+  ]
+ }
+}
+{
+ "deployed": {
+  "active": "baseline",
+  "config_version": "baseline@ce87f8ae",
+  "prompt_version": "system_v1@50b42df1",
+  "tool_schema_version": "tools-v1@6f0ce508",
+  "index_version": "intfloat_multilingual_e5_large@a2441381",
+  "app_version": "5d0ca6b",
+  "model": "qwen3-8b"
+ },
+ "db": {
+  "conversations": 642,
+  "messages": 1318,
+  "requests_by_config": {
+   "baseline@ce87f8ae": 301,
+   "candidate@59f773c8": 63,
+   "candidate@81f957aa": 18,
+   "candidate@b0bcbbcc": 233,
+   "candidate@d8baf5e5": 18,
+   "candidate@e31f2d57": 27
+  },
+  "releases": [
+   {
+    "action": "start",
+    "config": "baseline@ce87f8ae",
+    "at": "2026-12-08T00:17:59.712912+00:00"
+   },
+   {
+    "action": "start",
+    "config": "candidate@b0bcbbcc",
+    "at": "2026-12-08T00:17:41.859858+00:00"
+   },
+   {
+    "action": "start",
+    "config": "baseline@ce87f8ae",
+    "at": "2026-12-07T23:38:51.022266+00:00"
+   }
+  ]
+ }
+}

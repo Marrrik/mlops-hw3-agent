@@ -1,0 +1,75 @@
+{
+ "request_id": "37dd118a-6599-41ed-a50c-06b64297bdeb",
+ "client_read_s": 0.62,
+ "client_saw_chars": 36,
+ "state": "cancelled",
+ "reason": "client_disconnected",
+ "partial_chars": 36,
+ "before": {
+  "running": 0.0,
+  "gen_tokens": 4607.0
+ },
+ "after_cut": [
+  {
+   "t_after_cut_s": 0.0,
+   "running": 0.0,
+   "gen_tokens": 4615.0
+  },
+  {
+   "t_after_cut_s": 0.28,
+   "running": 0.0,
+   "gen_tokens": 4615.0
+  },
+  {
+   "t_after_cut_s": 0.57,
+   "running": 0.0,
+   "gen_tokens": 4615.0
+  },
+  {
+   "t_after_cut_s": 0.85,
+   "running": 0.0,
+   "gen_tokens": 4615.0
+  },
+  {
+   "t_after_cut_s": 1.14,
+   "running": 0.0,
+   "gen_tokens": 4615.0
+  },
+  {
+   "t_after_cut_s": 1.42,
+   "running": 0.0,
+   "gen_tokens": 4615.0
+  },
+  {
+   "t_after_cut_s": 1.71,
+   "running": 0.0,
+   "gen_tokens": 4615.0
+  },
+  {
+   "t_after_cut_s": 1.99,
+   "running": 0.0,
+   "gen_tokens": 4615.0
+  },
+  {
+   "t_after_cut_s": 2.27,
+   "running": 0.0,
+   "gen_tokens": 4615.0
+  },
+  {
+   "t_after_cut_s": 2.55,
+   "running": 0.0,
+   "gen_tokens": 4615.0
+  },
+  {
+   "t_after_cut_s": 2.84,
+   "running": 0.0,
+   "gen_tokens": 4615.0
+  },
+  {
+   "t_after_cut_s": 3.12,
+   "running": 0.0,
+   "gen_tokens": 4615.0
+  }
+ ],
+ "tokens_generated_after_cut": 0.0
+}

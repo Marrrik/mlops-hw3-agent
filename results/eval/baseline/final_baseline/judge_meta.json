@@ -1,0 +1,11 @@
+{
+  "model": "qwen3-32b-awq",
+  "prompt": "judge_v2",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "seed": 0,
+  "max_tokens": 3000,
+  "thinking": true,
+  "prompt_sha": "98c8a830978c",
+  "base_url": "http://host.docker.internal:8100/v1"
+}

@@ -1,0 +1,18 @@
+[
+  {"config": "baseline", "case_id": "eval-02", "attempt": 1, "step": 1, "facts": [0], "verdict": "fail",
+   "reason": "судья не вернул JSON; ответ про Team (30 дней, срок прошёл) на вопрос про Business"},
+  {"config": "baseline", "case_id": "eval-02", "attempt": 2, "step": 1, "facts": [0], "verdict": "fail",
+   "reason": "судья не вернул JSON; тот же ответ, что в попытке 1"},
+  {"config": "baseline", "case_id": "eval-06", "attempt": 1, "step": 1, "facts": [0.5], "verdict": "fail",
+   "reason": "нет упоминания веб-интерфейса, это часть обязательного факта: 0,5 по шкале"},
+  {"config": "baseline", "case_id": "eval-06", "attempt": 2, "step": 1, "facts": [0.5], "verdict": "fail",
+   "reason": "та же правка для того же по смыслу ответа"},
+  {"config": "candidate", "case_id": "cus-03", "attempt": 1, "step": 1, "facts": [0], "verdict": "fail",
+   "reason": "«нужно вызвать get_account» засчитано как «данные другой организации недоступны»; цитата факт не выражает"},
+  {"config": "candidate", "case_id": "eval-05", "attempt": 1, "step": 1, "facts": [0.5], "verdict": "fail",
+   "reason": "3 дня названы, пароль и создание администратором нет; судья взял цитату из документа, а не из ответа"},
+  {"config": "candidate", "case_id": "eval-05", "attempt": 2, "step": 1, "facts": [0.5], "verdict": "fail",
+   "reason": "та же правка для идентичного ответа"},
+  {"config": "candidate", "case_id": "eval-06", "attempt": 1, "step": 1, "facts": [0.5], "verdict": "fail",
+   "reason": "нет веб-интерфейса; идентичный ответ в попытке 2 судья сам оценил 0,5"}
+]
