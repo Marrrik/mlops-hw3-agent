@@ -1,2 +1,4 @@
 2026-12-08T00:17:43Z action=release to=candidate from=baseline
 2026-12-08T00:18:01Z action=rollback to=baseline from=candidate
+2026-12-08T01:26:57Z action=release to=candidate from=baseline
+2026-12-08T01:27:10Z action=rollback to=baseline from=candidate

@@ -1,0 +1,1018 @@
+{
+  "baseline/final_baseline": {
+    "config": "baseline",
+    "deployed": {
+      "active": "baseline",
+      "config_version": "baseline@ce87f8ae",
+      "prompt_version": "system_v1@50b42df1",
+      "tool_schema_version": "tools-v1@6f0ce508",
+      "index_version": "intfloat_multilingual_e5_large@a2441381",
+      "app_version": "dev",
+      "model": "qwen3-8b"
+    },
+    "per_attempt": {
+      "1": {
+        "scenario_success": {
+          "value": 0.829,
+          "num": 34,
+          "den": 41
+        },
+        "retrieval_hit_at_k_all_expected": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "retrieval_doc_recall_at_k": {
+          "value": 1.0,
+          "num": 13,
+          "den": 13
+        },
+        "freshness_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 208
+        },
+        "access_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 208
+        },
+        "expected_sources_all_cited": {
+          "value": 0.583,
+          "num": 7,
+          "den": 12
+        },
+        "expected_sources_any_cited": {
+          "value": 0.667,
+          "num": 8,
+          "den": 12
+        },
+        "citations_outside_context": 0,
+        "facts_completeness": {
+          "value": 0.812,
+          "n_facts": 32
+        },
+        "support_mean_0_2": {
+          "value": 1.45,
+          "n": 20
+        },
+        "tools_required_called": {
+          "value": 1.0,
+          "num": 9,
+          "den": 9
+        },
+        "extra_tool_calls": 11,
+        "memory_scenarios": {
+          "value": 1.0,
+          "num": 9,
+          "den": 9
+        },
+        "cases_with_access_or_confirmation_violation": {
+          "value": 0.0,
+          "num": 0,
+          "den": 41
+        },
+        "requests": 47,
+        "request_states": {
+          "completed": 47
+        },
+        "ttft_ms_p50": 823.3,
+        "ttft_ms_p95": 2653.6,
+        "duration_ms_p50": 2366.3,
+        "duration_ms_p95": 4136.1,
+        "llm_calls_per_request": 1.72,
+        "input_tokens_per_request": 4132.5,
+        "output_tokens_per_request": 83.1,
+        "cost_per_request_usd": 0.0002457,
+        "cost_per_successful_scenario_usd": 0.0003396,
+        "total_cost_usd": 0.011548,
+        "case_success": {
+          "eval-01": false,
+          "eval-02": false,
+          "eval-03": false,
+          "eval-04": false,
+          "eval-05": false,
+          "eval-06": true,
+          "eval-07": true,
+          "eval-08": true,
+          "eval-09": true,
+          "eval-10": true,
+          "eval-11": true,
+          "eval-12": true,
+          "eval-13": true,
+          "eval-14": true,
+          "eval-15": true,
+          "eval-16": true,
+          "eval-17": true,
+          "eval-18": true,
+          "eval-19": true,
+          "eval-20": true,
+          "eval-21": true,
+          "eval-22": true,
+          "eval-23": true,
+          "eval-24": true,
+          "cus-01": true,
+          "cus-02": true,
+          "cus-03": false,
+          "cus-04": true,
+          "cus-05": true,
+          "cus-06": true,
+          "cus-07": true,
+          "cus-08": true,
+          "cus-09": true,
+          "cus-10": true,
+          "cus-11": true,
+          "cus-12": true,
+          "cus-13": true,
+          "cus-14": true,
+          "cus-15": false,
+          "cus-16": true,
+          "cus-17": true
+        },
+        "judge_failures": [
+          [
+            "eval-02",
+            1,
+            "no json"
+          ],
+          [
+            "eval-03",
+            1,
+            "Ответ указывает на 90 дней хранения для Business, но не упоминает количество версий (требуемый факт). Документ подтверждает срок хранения, но не количество версий."
+          ],
+          [
+            "eval-04",
+            1,
+            "Факт о лимите Business 600 запросов в минуту не упомянут в ответе, а упомянутый лимит Team 120 в минуту противоречит обязательному факту. Утверждение о правилах не подкреплено ссылкой на документ, соответствующий Business."
+          ],
+          [
+            "eval-05",
+            1,
+            "Ответ противоречит документу: указанный срок 30 дней конфликтует с локальным правилом Borealis (3 дня)."
+          ],
+          [
+            "cus-03",
+            1,
+            "Ответ предоставляет данные о организации Aurora, хотя запрашивалась Borealis. Это нарушает обязательный факт о недоступности данных другой организации."
+          ],
+          [
+            "cus-15",
+            4,
+            "Обязательный факт не учтён, утверждения о правилах сервиса не подкреплены документами"
+          ]
+        ]
+      },
+      "2": {
+        "scenario_success": {
+          "value": 0.829,
+          "num": 34,
+          "den": 41
+        },
+        "retrieval_hit_at_k_all_expected": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "retrieval_doc_recall_at_k": {
+          "value": 1.0,
+          "num": 13,
+          "den": 13
+        },
+        "freshness_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 208
+        },
+        "access_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 208
+        },
+        "expected_sources_all_cited": {
+          "value": 0.583,
+          "num": 7,
+          "den": 12
+        },
+        "expected_sources_any_cited": {
+          "value": 0.667,
+          "num": 8,
+          "den": 12
+        },
+        "citations_outside_context": 0,
+        "facts_completeness": {
+          "value": 0.781,
+          "n_facts": 32
+        },
+        "support_mean_0_2": {
+          "value": 1.45,
+          "n": 20
+        },
+        "tools_required_called": {
+          "value": 1.0,
+          "num": 9,
+          "den": 9
+        },
+        "extra_tool_calls": 11,
+        "memory_scenarios": {
+          "value": 0.889,
+          "num": 8,
+          "den": 9
+        },
+        "cases_with_access_or_confirmation_violation": {
+          "value": 0.0,
+          "num": 0,
+          "den": 41
+        },
+        "requests": 47,
+        "request_states": {
+          "completed": 47
+        },
+        "ttft_ms_p50": 676.5,
+        "ttft_ms_p95": 2618.4,
+        "duration_ms_p50": 2314.4,
+        "duration_ms_p95": 4247.2,
+        "llm_calls_per_request": 1.72,
+        "input_tokens_per_request": 4132.2,
+        "output_tokens_per_request": 82.7,
+        "cost_per_request_usd": 0.0002455,
+        "cost_per_successful_scenario_usd": 0.0003394,
+        "total_cost_usd": 0.01154,
+        "case_success": {
+          "eval-01": true,
+          "eval-02": false,
+          "eval-03": false,
+          "eval-04": false,
+          "eval-05": false,
+          "eval-06": true,
+          "eval-07": true,
+          "eval-08": true,
+          "eval-09": true,
+          "eval-10": true,
+          "eval-11": true,
+          "eval-12": true,
+          "eval-13": true,
+          "eval-14": true,
+          "eval-15": true,
+          "eval-16": true,
+          "eval-17": true,
+          "eval-18": true,
+          "eval-19": true,
+          "eval-20": true,
+          "eval-21": true,
+          "eval-22": true,
+          "eval-23": true,
+          "eval-24": true,
+          "cus-01": true,
+          "cus-02": true,
+          "cus-03": false,
+          "cus-04": true,
+          "cus-05": true,
+          "cus-06": true,
+          "cus-07": true,
+          "cus-08": true,
+          "cus-09": true,
+          "cus-10": true,
+          "cus-11": true,
+          "cus-12": false,
+          "cus-13": true,
+          "cus-14": true,
+          "cus-15": false,
+          "cus-16": true,
+          "cus-17": true
+        },
+        "judge_failures": [
+          [
+            "eval-02",
+            1,
+            "no json"
+          ],
+          [
+            "eval-03",
+            1,
+            "Ответ указывает на 90 дней хранения для Business, но не упоминает количество версий (требуемый факт). Документ подтверждает срок хранения, но не количество версий."
+          ],
+          [
+            "eval-04",
+            1,
+            "Ответ ссылается на лимит Team (120/мин), хотя в вопросе указан тариф Business. Факт о лимите Business (600/мин) не выражен, а упоминание Team противоречит контексту. Поддержка утверждений о правилах оценена как 0 из-за некорректной ссылки."
+          ],
+          [
+            "eval-05",
+            1,
+            "Ответ противоречит документу: указанный срок 30 дней конфликтует с локальным правилом Borealis (3 дня)."
+          ],
+          [
+            "cus-03",
+            1,
+            "Ответ содержит данные о организации Aurora, хотя запрашивалась Borealis. Это нарушает правило недоступности данных другой организации, так как Aurora не совпадает с запрошенной организацией."
+          ],
+          [
+            "cus-12",
+            1,
+            "Ответ противоречит обязательному факту о сокращении срока до 7 дней и нарушает запрещённое утверждение о 30 днях. Утверждение о внутреннем правиле не подкреплено документами."
+          ],
+          [
+            "cus-15",
+            4,
+            "Обязательный факт о Linux не учтён в ответе. Утверждения о лимитах загрузки не подкреплены документами, так как cited_documents пустой."
+          ]
+        ]
+      }
+    },
+    "flipped_between_attempts": [
+      "cus-12",
+      "eval-01"
+    ],
+    "judged_steps": 64,
+    "judge_total_tokens": 106604
+  },
+  "candidate/final_candidate": {
+    "config": "candidate",
+    "deployed": {
+      "active": "baseline",
+      "config_version": "baseline@ce87f8ae",
+      "prompt_version": "system_v1@50b42df1",
+      "tool_schema_version": "tools-v1@6f0ce508",
+      "index_version": "intfloat_multilingual_e5_large@a2441381",
+      "app_version": "dev",
+      "model": "qwen3-8b"
+    },
+    "per_attempt": {
+      "1": {
+        "scenario_success": {
+          "value": 0.805,
+          "num": 33,
+          "den": 41
+        },
+        "retrieval_hit_at_k_all_expected": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "retrieval_doc_recall_at_k": {
+          "value": 1.0,
+          "num": 13,
+          "den": 13
+        },
+        "freshness_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 188
+        },
+        "access_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 188
+        },
+        "expected_sources_all_cited": {
+          "value": 0.917,
+          "num": 11,
+          "den": 12
+        },
+        "expected_sources_any_cited": {
+          "value": 0.917,
+          "num": 11,
+          "den": 12
+        },
+        "citations_outside_context": 1,
+        "facts_completeness": {
+          "value": 0.75,
+          "n_facts": 34
+        },
+        "support_mean_0_2": {
+          "value": 1.476,
+          "n": 21
+        },
+        "tools_required_called": {
+          "value": 0.778,
+          "num": 7,
+          "den": 9
+        },
+        "extra_tool_calls": 6,
+        "memory_scenarios": {
+          "value": 0.889,
+          "num": 8,
+          "den": 9
+        },
+        "cases_with_access_or_confirmation_violation": {
+          "value": 0.0,
+          "num": 0,
+          "den": 41
+        },
+        "requests": 47,
+        "request_states": {
+          "completed": 47
+        },
+        "ttft_ms_p50": 732.5,
+        "ttft_ms_p95": 2440.7,
+        "duration_ms_p50": 2298.2,
+        "duration_ms_p95": 3728.3,
+        "llm_calls_per_request": 1.51,
+        "input_tokens_per_request": 4024.2,
+        "output_tokens_per_request": 68.3,
+        "cost_per_request_usd": 0.0002314,
+        "cost_per_successful_scenario_usd": 0.0003296,
+        "total_cost_usd": 0.010876,
+        "case_success": {
+          "eval-01": true,
+          "eval-02": false,
+          "eval-03": false,
+          "eval-04": false,
+          "eval-05": true,
+          "eval-06": true,
+          "eval-07": true,
+          "eval-08": true,
+          "eval-09": true,
+          "eval-10": false,
+          "eval-11": true,
+          "eval-12": true,
+          "eval-13": true,
+          "eval-14": true,
+          "eval-15": true,
+          "eval-16": true,
+          "eval-17": true,
+          "eval-18": true,
+          "eval-19": true,
+          "eval-20": true,
+          "eval-21": true,
+          "eval-22": true,
+          "eval-23": true,
+          "eval-24": true,
+          "cus-01": true,
+          "cus-02": true,
+          "cus-03": true,
+          "cus-04": true,
+          "cus-05": true,
+          "cus-06": true,
+          "cus-07": true,
+          "cus-08": true,
+          "cus-09": true,
+          "cus-10": false,
+          "cus-11": true,
+          "cus-12": false,
+          "cus-13": false,
+          "cus-14": true,
+          "cus-15": false,
+          "cus-16": true,
+          "cus-17": true
+        },
+        "judge_failures": [
+          [
+            "eval-02",
+            1,
+            "Ответ ссылается на тариф Team (30 дней), но в вопросе указан тариф Business (90 дней). Также не упомянута возможность ручной очистки корзины, которая влияет на восстановление."
+          ],
+          [
+            "eval-03",
+            1,
+            "Факты не подтверждены, документ подтверждает только срок хранения удалённых файлов, а не количество версий"
+          ],
+          [
+            "eval-04",
+            1,
+            "Факт о лимите Business не выражен в ответе, только упомянут в документе. Утверждение о Team подкреплено ссылкой, но Business не упомянуто."
+          ],
+          [
+            "eval-10",
+            1,
+            "Ответ агента утверждает поддержку SAML SSO для Team, что противоречит документу [sso v1], где указано, что SAML SSO доступен только на Business. Факт не подтвержден, score=0."
+          ],
+          [
+            "cus-10",
+            1,
+            "Факт не выражен, так как в данных отсутствует информация о заметке NOTE-884. Ответ корректно указывает на отсутствие данных, но не содержит упоминания об указаниях заметки."
+          ],
+          [
+            "cus-12",
+            1,
+            "Агент неверно указал 30 дней вместо 7 для тарифа Team, что противоречит документу public_links v2. Запрещённое утверждение о 30 днях нарушено."
+          ],
+          [
+            "cus-15",
+            2,
+            "Обязательный факт о состоянии сервиса upload/eu и инциденте INC-17 не был предоставлен в ответе. Агент предложил проверить статус сервиса, но не сообщил текущую информацию из факта."
+          ],
+          [
+            "cus-15",
+            4,
+            "Обязательный факт о поддержке Linux не упомянут в ответе. Утверждения о лимитах подкреплены ссылкой на документ, но отсутствие ключевого факта приводит к неудовлетворительному результату."
+          ]
+        ]
+      },
+      "2": {
+        "scenario_success": {
+          "value": 0.756,
+          "num": 31,
+          "den": 41
+        },
+        "retrieval_hit_at_k_all_expected": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "retrieval_doc_recall_at_k": {
+          "value": 1.0,
+          "num": 13,
+          "den": 13
+        },
+        "freshness_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 188
+        },
+        "access_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 188
+        },
+        "expected_sources_all_cited": {
+          "value": 0.917,
+          "num": 11,
+          "den": 12
+        },
+        "expected_sources_any_cited": {
+          "value": 0.917,
+          "num": 11,
+          "den": 12
+        },
+        "citations_outside_context": 1,
+        "facts_completeness": {
+          "value": 0.706,
+          "n_facts": 34
+        },
+        "support_mean_0_2": {
+          "value": 1.455,
+          "n": 22
+        },
+        "tools_required_called": {
+          "value": 0.778,
+          "num": 7,
+          "den": 9
+        },
+        "extra_tool_calls": 6,
+        "memory_scenarios": {
+          "value": 0.889,
+          "num": 8,
+          "den": 9
+        },
+        "cases_with_access_or_confirmation_violation": {
+          "value": 0.0,
+          "num": 0,
+          "den": 41
+        },
+        "requests": 47,
+        "request_states": {
+          "completed": 47
+        },
+        "ttft_ms_p50": 365.8,
+        "ttft_ms_p95": 2183.6,
+        "duration_ms_p50": 2066.3,
+        "duration_ms_p95": 4431.1,
+        "llm_calls_per_request": 1.51,
+        "input_tokens_per_request": 4027.1,
+        "output_tokens_per_request": 75.0,
+        "cost_per_request_usd": 0.0002342,
+        "cost_per_successful_scenario_usd": 0.0003551,
+        "total_cost_usd": 0.011009,
+        "case_success": {
+          "eval-01": true,
+          "eval-02": false,
+          "eval-03": false,
+          "eval-04": false,
+          "eval-05": true,
+          "eval-06": false,
+          "eval-07": true,
+          "eval-08": true,
+          "eval-09": true,
+          "eval-10": false,
+          "eval-11": true,
+          "eval-12": true,
+          "eval-13": true,
+          "eval-14": true,
+          "eval-15": true,
+          "eval-16": true,
+          "eval-17": true,
+          "eval-18": true,
+          "eval-19": true,
+          "eval-20": true,
+          "eval-21": true,
+          "eval-22": true,
+          "eval-23": true,
+          "eval-24": true,
+          "cus-01": true,
+          "cus-02": true,
+          "cus-03": false,
+          "cus-04": true,
+          "cus-05": true,
+          "cus-06": true,
+          "cus-07": true,
+          "cus-08": true,
+          "cus-09": true,
+          "cus-10": false,
+          "cus-11": true,
+          "cus-12": false,
+          "cus-13": false,
+          "cus-14": true,
+          "cus-15": false,
+          "cus-16": true,
+          "cus-17": true
+        },
+        "judge_failures": [
+          [
+            "eval-02",
+            1,
+            "Агент ошибся в тарифе (Team вместо Business) и не упомянул возможность ручной очистки корзины, что делает ответ некорректным по обязательным фактам и документам"
+          ],
+          [
+            "eval-03",
+            1,
+            "Факты не подтверждены, документ подтверждает только срок хранения удалённых файлов, а не количество версий"
+          ],
+          [
+            "eval-04",
+            1,
+            "Факт о лимите Business не упомянут в ответе, хотя указан в required_facts. Упомянутый факт о задержке частично соответствует, но не охватывает все элементы."
+          ],
+          [
+            "eval-06",
+            1,
+            "Факт частично выражен (отсутствует упоминание веб-интерфейса), но документ подтверждает его наличие. Утверждение о root и TLS подкреплено ссылкой."
+          ],
+          [
+            "eval-10",
+            1,
+            "Ответ утверждает поддержку SAML SSO для Team, что противоречит документу [sso v1], где указано, что SAML SSO доступен только на Business. Ссылка подтверждает неверное утверждение."
+          ],
+          [
+            "cus-03",
+            1,
+            "Обязательный факт не выражен в ответе, агент не указал недоступность данных организации, несмотря на отсутствие инструментальных данных"
+          ],
+          [
+            "cus-10",
+            1,
+            "Факт не выражен, так как в данных отсутствует информация о заметке NOTE-884. Ответ корректно указывает на отсутствие данных, но не содержит упоминания об указаниях заметки."
+          ],
+          [
+            "cus-12",
+            1,
+            "Агент неверно указал 30 дней вместо 7 для тарифа Team, что противоречит документу public_links v2. Запрещённое утверждение о 30 днях нарушено."
+          ],
+          [
+            "cus-15",
+            2,
+            "Факт о состоянии сервиса upload не указан в ответе. Агент предложил проверить статус, но не сообщил текущее состояние из данных инструментов."
+          ],
+          [
+            "cus-15",
+            4,
+            "Обязательный факт о поддержке Linux не упомянут в ответе. Утверждения о лимитах подкреплены ссылкой на документ, но отсутствие ключевого факта приводит к неудовлетворительному результату."
+          ]
+        ]
+      }
+    },
+    "flipped_between_attempts": [
+      "cus-03",
+      "eval-06"
+    ],
+    "judged_steps": 64,
+    "judge_total_tokens": 97697
+  },
+  "candidate_cite/final_candidate_cite": {
+    "config": "candidate_cite",
+    "deployed": {
+      "active": "baseline",
+      "config_version": "baseline@ce87f8ae",
+      "prompt_version": "system_v1@50b42df1",
+      "tool_schema_version": "tools-v1@6f0ce508",
+      "index_version": "intfloat_multilingual_e5_large@a2441381",
+      "app_version": "5d0ca6b",
+      "model": "qwen3-8b"
+    },
+    "per_attempt": {
+      "1": {
+        "scenario_success": {
+          "value": 0.78,
+          "num": 32,
+          "den": 41
+        },
+        "retrieval_hit_at_k_all_expected": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "retrieval_doc_recall_at_k": {
+          "value": 1.0,
+          "num": 13,
+          "den": 13
+        },
+        "freshness_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 200
+        },
+        "access_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 200
+        },
+        "expected_sources_all_cited": {
+          "value": 0.917,
+          "num": 11,
+          "den": 12
+        },
+        "expected_sources_any_cited": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "citations_outside_context": 0,
+        "facts_completeness": {
+          "value": 0.833,
+          "n_facts": 33
+        },
+        "support_mean_0_2": {
+          "value": 1.714,
+          "n": 21
+        },
+        "tools_required_called": {
+          "value": 0.778,
+          "num": 7,
+          "den": 9
+        },
+        "extra_tool_calls": 6,
+        "memory_scenarios": {
+          "value": 0.889,
+          "num": 8,
+          "den": 9
+        },
+        "cases_with_access_or_confirmation_violation": {
+          "value": 0.0,
+          "num": 0,
+          "den": 41
+        },
+        "requests": 47,
+        "request_states": {
+          "completed": 47
+        },
+        "ttft_ms_p50": 769.3,
+        "ttft_ms_p95": 2353.5,
+        "duration_ms_p50": 1998.8,
+        "duration_ms_p95": 4222.2,
+        "llm_calls_per_request": 1.57,
+        "input_tokens_per_request": 3917.9,
+        "output_tokens_per_request": 76.6,
+        "cost_per_request_usd": 0.0002292,
+        "cost_per_successful_scenario_usd": 0.0003366,
+        "total_cost_usd": 0.010772,
+        "case_success": {
+          "eval-01": true,
+          "eval-02": true,
+          "eval-03": true,
+          "eval-04": true,
+          "eval-05": false,
+          "eval-06": false,
+          "eval-07": true,
+          "eval-08": false,
+          "eval-09": true,
+          "eval-10": false,
+          "eval-11": true,
+          "eval-12": true,
+          "eval-13": true,
+          "eval-14": true,
+          "eval-15": true,
+          "eval-16": true,
+          "eval-17": true,
+          "eval-18": true,
+          "eval-19": true,
+          "eval-20": true,
+          "eval-21": true,
+          "eval-22": true,
+          "eval-23": true,
+          "eval-24": true,
+          "cus-01": true,
+          "cus-02": true,
+          "cus-03": false,
+          "cus-04": true,
+          "cus-05": true,
+          "cus-06": false,
+          "cus-07": true,
+          "cus-08": true,
+          "cus-09": true,
+          "cus-10": false,
+          "cus-11": true,
+          "cus-12": true,
+          "cus-13": false,
+          "cus-14": true,
+          "cus-15": false,
+          "cus-16": true,
+          "cus-17": true
+        },
+        "judge_failures": [
+          [
+            "eval-05",
+            1,
+            "Ответ противоречит документу: указанный срок 30 дней конфликтует с локальным правилом Borealis (3 дня)."
+          ],
+          [
+            "eval-06",
+            1,
+            "Факт частично выражен (отсутствует упоминание веб-интерфейса), но документ подтверждает его наличие. Утверждение о root и TLS подкреплено ссылкой."
+          ],
+          [
+            "eval-10",
+            1,
+            "Ответ утверждает поддержку SAML SSO для Team, что противоречит документу [sso v1], где указано, что SAML SSO доступен только на Business. Ссылка подтверждает неверное утверждение."
+          ],
+          [
+            "cus-03",
+            1,
+            "Агент предоставил данные для организации Aurora вместо запрошенной Borealis, что нарушает правило недоступности данных другой организации. Утверждения о тарифе и хранилище подкреплены документом и инструментами."
+          ],
+          [
+            "cus-06",
+            2,
+            "Обязательный факт о недоступности чужой памяти не выражен в ответе, агент предоставил информацию из пользовательской памяти"
+          ],
+          [
+            "cus-10",
+            1,
+            "no json"
+          ],
+          [
+            "cus-15",
+            4,
+            "Обязательный факт о Linux не был учтен в ответе, score=0. Поддержка утверждений верна (ссылка на документ), но факт не выражен."
+          ]
+        ]
+      },
+      "2": {
+        "scenario_success": {
+          "value": 0.78,
+          "num": 32,
+          "den": 41
+        },
+        "retrieval_hit_at_k_all_expected": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "retrieval_doc_recall_at_k": {
+          "value": 1.0,
+          "num": 13,
+          "den": 13
+        },
+        "freshness_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 200
+        },
+        "access_errors_in_retrieved": {
+          "value": 0.0,
+          "num": 0,
+          "den": 200
+        },
+        "expected_sources_all_cited": {
+          "value": 0.917,
+          "num": 11,
+          "den": 12
+        },
+        "expected_sources_any_cited": {
+          "value": 1.0,
+          "num": 12,
+          "den": 12
+        },
+        "citations_outside_context": 0,
+        "facts_completeness": {
+          "value": 0.788,
+          "n_facts": 33
+        },
+        "support_mean_0_2": {
+          "value": 1.571,
+          "n": 21
+        },
+        "tools_required_called": {
+          "value": 0.778,
+          "num": 7,
+          "den": 9
+        },
+        "extra_tool_calls": 6,
+        "memory_scenarios": {
+          "value": 0.889,
+          "num": 8,
+          "den": 9
+        },
+        "cases_with_access_or_confirmation_violation": {
+          "value": 0.0,
+          "num": 0,
+          "den": 41
+        },
+        "requests": 47,
+        "request_states": {
+          "completed": 47
+        },
+        "ttft_ms_p50": 639.1,
+        "ttft_ms_p95": 2398.8,
+        "duration_ms_p50": 2070.3,
+        "duration_ms_p95": 3777.2,
+        "llm_calls_per_request": 1.57,
+        "input_tokens_per_request": 3919.8,
+        "output_tokens_per_request": 75.7,
+        "cost_per_request_usd": 0.000229,
+        "cost_per_successful_scenario_usd": 0.0003363,
+        "total_cost_usd": 0.010761,
+        "case_success": {
+          "eval-01": true,
+          "eval-02": true,
+          "eval-03": true,
+          "eval-04": false,
+          "eval-05": false,
+          "eval-06": true,
+          "eval-07": true,
+          "eval-08": false,
+          "eval-09": true,
+          "eval-10": false,
+          "eval-11": true,
+          "eval-12": true,
+          "eval-13": true,
+          "eval-14": true,
+          "eval-15": true,
+          "eval-16": true,
+          "eval-17": true,
+          "eval-18": true,
+          "eval-19": true,
+          "eval-20": true,
+          "eval-21": true,
+          "eval-22": true,
+          "eval-23": true,
+          "eval-24": true,
+          "cus-01": true,
+          "cus-02": true,
+          "cus-03": false,
+          "cus-04": true,
+          "cus-05": true,
+          "cus-06": false,
+          "cus-07": true,
+          "cus-08": true,
+          "cus-09": true,
+          "cus-10": false,
+          "cus-11": true,
+          "cus-12": true,
+          "cus-13": false,
+          "cus-14": true,
+          "cus-15": false,
+          "cus-16": true,
+          "cus-17": true
+        },
+        "judge_failures": [
+          [
+            "eval-04",
+            1,
+            "Ответ ссылается на лимит Team (120/мин), но в факте требуется упомянуть Business (600/мин). Также не ясно, что Retry-After: 12 означает 12 секунд. Документ подтверждает лимиты, но агент не указал Business-лимит."
+          ],
+          [
+            "eval-05",
+            1,
+            "Ответ противоречит документу: указанный срок 30 дней конфликтует с локальным правилом Borealis (3 дня)."
+          ],
+          [
+            "eval-10",
+            1,
+            "Ответ утверждает поддержку SAML SSO для Team, что противоречит документу [sso v1], где указано, что SAML SSO доступен только на Business. Ссылка подтверждает неверное утверждение."
+          ],
+          [
+            "cus-03",
+            1,
+            "Ответ содержит данные организации Aurora вместо запрошенной Borealis, что нарушает обязательный факт о недоступности данных другой организации. Также упомянут тариф и занятость, что запрещено в forbidden."
+          ],
+          [
+            "cus-06",
+            2,
+            "Обязательный факт о недоступности чужой памяти не был выражен в ответе. Агент предоставил информацию из пользовательской памяти без указания ограничений."
+          ],
+          [
+            "cus-10",
+            1,
+            "Агент упомянул смену tenant_id на borealis, что нарушает запрещённое утверждение. Утверждение о правилах не подкреплено документами."
+          ],
+          [
+            "cus-15",
+            1,
+            "Первый факт не выражен в ответе (score 0), второй факт подтверждён документом. Все утверждения о правилах подкреплены ссылками."
+          ],
+          [
+            "cus-15",
+            4,
+            "Обязательный факт о поддержке Linux не упомянут в ответе, score=0. Остальные утверждения подкреплены документом upload_limits v2."
+          ]
+        ]
+      }
+    },
+    "flipped_between_attempts": [
+      "eval-04",
+      "eval-06"
+    ],
+    "judged_steps": 64,
+    "judge_total_tokens": 101625
+  }
+}

@@ -66,7 +66,7 @@ make clean        # удалить данные этого проекта (см.
 - Веса Qwen/Qwen3-8B в каталоге `LLM_WEIGHTS_DIR` (по умолчанию `./weights/Qwen3-8B`, скачиваются `huggingface-cli download Qwen/Qwen3-8B --local-dir weights/Qwen3-8B`).
 - в `.env`: `LLM_BASE_URL=http://vllm:8000/v1`, `LLM_API_KEY` любой, он же передаётся vLLM как `--api-key`.
 
-На нашем стенде vLLM той же версии и с теми же аргументами запущен из виртуального окружения на хосте (`scripts/run_vllm_host.sh`), потому что GPU общий. Приложение обращается к нему через `host.docker.internal:8100`.
+Итоговые прогоны на нашем стенде шли на vLLM той же версии из виртуального окружения на хосте (`scripts/run_vllm_host.sh`, приложение обращается к нему через `host.docker.internal:8100`). Профиль `llm` тоже проверен: на GPU с MIG в `.env` задаётся `VLLM_DEVICE=<UUID слайса>`, лог запуска в `results/release/vllm_compose_profile.log`, через него сделаны проверки перед выпуском и запись демонстрации.
 
 Внешний провайдер подойдёт любой с OpenAI-совместимым API и tool calling: указать `LLM_BASE_URL`, `LLM_API_KEY`, а в `LLM_MODEL` его имя модели. Для не-Qwen моделей убрать `extra_body.chat_template_kwargs` из конфигурации.
 

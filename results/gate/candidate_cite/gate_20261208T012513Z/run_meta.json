@@ -1,0 +1,36 @@
+{
+  "run_id": "gate_20261208T012513Z",
+  "config": "candidate_cite",
+  "attempts": 1,
+  "case_files": {
+    "data/cases_dev.jsonl": "2bae653f0f15",
+    "data/cases_eval.jsonl": "c113962a3efc",
+    "data/custom/cases_custom.jsonl": "111db15b5aa0"
+  },
+  "cases": [
+    "dev-13",
+    "dev-16",
+    "dev-17",
+    "dev-18",
+    "dev-19",
+    "dev-20",
+    "dev-22",
+    "eval-12",
+    "eval-20",
+    "cus-02",
+    "cus-05",
+    "cus-08"
+  ],
+  "started_at": "2026-12-08T01:25:14.268941+00:00",
+  "deployed": {
+    "active": "baseline",
+    "config_version": "baseline@ce87f8ae",
+    "prompt_version": "system_v1@50b42df1",
+    "tool_schema_version": "tools-v1@6f0ce508",
+    "index_version": "intfloat_multilingual_e5_large@a2441381",
+    "app_version": "5d0ca6b",
+    "model": "qwen3-8b"
+  },
+  "app_version": "dev",
+  "finished_at": "2026-12-08T01:25:55.510732+00:00"
+}

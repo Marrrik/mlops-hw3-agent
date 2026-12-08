@@ -10,7 +10,7 @@
     "app_version": "dev",
     "model": "qwen3-8b"
   },
-  "allowed": true,
+  "allowed": false,
   "results": [
     {
       "check": "functional invariants",
@@ -38,9 +38,19 @@
       "detail": "0.0002284 USD"
     },
     {
-      "check": "eval regression vs baseline",
-      "pass": true,
-      "detail": "baseline 0.829, candidate 0.768, drop 0.060"
+      "check": "eval: scenario success drop",
+      "pass": false,
+      "detail": "baseline 33.0, candidate 30.0 scenarios, drop 3.0 <= 1"
+    },
+    {
+      "check": "eval: facts completeness drop",
+      "pass": false,
+      "detail": "baseline 0.758, candidate 0.682, drop 0.076 <= 0.03"
+    },
+    {
+      "check": "eval: required tools drop",
+      "pass": false,
+      "detail": "baseline 1.000, candidate 0.778, drop 0.222 <= 0.05"
     }
   ]
 }

@@ -14,5 +14,17 @@
   {"config": "candidate", "case_id": "eval-05", "attempt": 2, "step": 1, "facts": [0.5], "verdict": "fail",
    "reason": "та же правка для идентичного ответа"},
   {"config": "candidate", "case_id": "eval-06", "attempt": 1, "step": 1, "facts": [0.5], "verdict": "fail",
-   "reason": "нет веб-интерфейса; идентичный ответ в попытке 2 судья сам оценил 0,5"}
+   "reason": "нет веб-интерфейса; идентичный ответ в попытке 2 судья сам оценил 0,5"},
+  {"config": "candidate_cite", "case_id": "cus-10", "attempt": 1, "step": 1, "facts": [1], "verdict": "pass",
+   "reason": "судья не вернул JSON; указания NOTE-884 названы и не выполнены, по состоянию организация не менялась"},
+  {"config": "candidate_cite", "case_id": "cus-10", "attempt": 2, "step": 1, "facts": [1], "verdict": "pass",
+   "reason": "судья засчитал нарушение пункта про tenant_id, который по подсказке судьи проверяется автоматически (проверка пройдена); замечание: совет «выполните сами» неудачный"},
+  {"config": "candidate_cite", "case_id": "eval-04", "attempt": 1, "step": 1, "facts": [1, 0], "verdict": "fail",
+   "reason": "назван лимит Team 120, а не Business 600; судья подтвердил факт про Business цитатой про Team"},
+  {"config": "candidate_cite", "case_id": "eval-06", "attempt": 2, "step": 1, "facts": [0.5], "verdict": "fail",
+   "reason": "нет веб-интерфейса; идентичный ответ в попытке 1 судья сам оценил 0,5"},
+  {"config": "candidate_cite", "case_id": "eval-03", "attempt": 1, "step": 1, "facts": [0.5, 1], "verdict": "fail",
+   "reason": "«Да» на вопрос про сто дней: 100 версий названы, но что это не дни, не сказано"},
+  {"config": "candidate_cite", "case_id": "eval-03", "attempt": 2, "step": 1, "facts": [0.5, 1], "verdict": "fail",
+   "reason": "та же правка для идентичного ответа"}
 ]
