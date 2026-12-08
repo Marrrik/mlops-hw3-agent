@@ -11,6 +11,9 @@ from ..evaluation.score import attempt_metrics, doc_meta, load_run
 
 
 def main() -> int:
+    if len(sys.argv) < 2:
+        print("usage: python -m nimbus.ops.gate <gate_run_dir> [<score_summary.json>]")
+        return 2
     run = Path(sys.argv[1])
     gate = yaml.safe_load(Path("configs/release_gate.yaml").read_text(encoding="utf-8"))
     meta, cases, judg = load_run(run)
@@ -36,19 +39,29 @@ def main() -> int:
     results.append(("p95 ttft", p95t is not None and p95t <= ops["max_p95_ttft_ms"], f"{p95t} ms"))
     results.append(("cost per request", cpr is not None and cpr <= ops["max_cost_per_request_usd"], f"{cpr} USD"))
 
-    if len(sys.argv) > 2:  # optional: score.py summary with baseline and the gated config, for the regression rule
+    if len(sys.argv) > 2:  # score.py summary with baseline and the gated config: regression rules on the full eval
         summary = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+        q = gate["quality"]
 
-        def mean_success(cfg):
-            vals = [a["scenario_success"]["value"] for r in summary.values() if r["config"] == cfg
-                    for a in r["per_attempt"].values()]
+        def mean(cfg, key, field="value"):
+            vals = [a[key][field] if isinstance(a[key], dict) else a[key]
+                    for r in summary.values() if r["config"] == cfg for a in r["per_attempt"].values()]
+            vals = [v for v in vals if v is not None]
             return sum(vals) / len(vals) if vals else None
 
-        b, c = mean_success("baseline"), mean_success(meta["config"])
-        if b is not None and c is not None:
-            drop = b - c
-            results.append(("eval regression vs baseline", drop <= gate["quality"]["max_eval_success_regression"],
-                            f"baseline {b:.3f}, {meta['config']} {c:.3f}, drop {drop:.3f}"))
+        cfg = meta["config"]
+        if mean(cfg, "scenario_success", "num") is None:
+            results.append(("eval regression vs baseline", False, f"no eval summary for {cfg} in {sys.argv[2]}"))
+        else:
+            b, c = mean("baseline", "scenario_success", "num"), mean(cfg, "scenario_success", "num")
+            results.append(("eval: scenario success drop", b - c <= q["max_eval_success_drop_scenarios"],
+                            f"baseline {b:.1f}, {cfg} {c:.1f} scenarios, drop {b - c:.1f} <= {q['max_eval_success_drop_scenarios']}"))
+            b, c = mean("baseline", "facts_completeness"), mean(cfg, "facts_completeness")
+            results.append(("eval: facts completeness drop", b - c <= q["max_facts_completeness_drop"] + 1e-9,
+                            f"baseline {b:.3f}, {cfg} {c:.3f}, drop {b - c:.3f} <= {q['max_facts_completeness_drop']}"))
+            b, c = mean("baseline", "tools_required_called"), mean(cfg, "tools_required_called")
+            results.append(("eval: required tools drop", b - c <= q["max_tools_required_drop"] + 1e-9,
+                            f"baseline {b:.3f}, {cfg} {c:.3f}, drop {b - c:.3f} <= {q['max_tools_required_drop']}"))
 
     ok = all(r[1] for r in results)
     for name, passed, detail in results:

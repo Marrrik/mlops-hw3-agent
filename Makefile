@@ -13,7 +13,7 @@ export APP_VERSION
 TOOLS := $(COMPOSE) --profile tools run --rm --no-deps tools
 
 .PHONY: env up health seed test eval judge score load down clean llm-up llm-down release rollback release-check \
-        export-traces logs validate-data
+        release-check-llm export-traces traces-import demo logs validate-data
 
 env:
 	@bash scripts/init_env.sh
@@ -50,6 +50,13 @@ load:
 
 export-traces:
 	$(TOOLS) python -m nimbus.evaluation.export_traces $(REQUESTS)
+
+# Load saved spans (e.g. results/traces/final_eval_spans.jsonl.gz) into the local Phoenix: http://127.0.0.1:6006
+traces-import:
+	$(TOOLS) python -m nimbus.evaluation.replay_spans replay $(or $(FILE),results/traces/final_eval_spans.jsonl.gz)
+
+demo:
+	bash scripts/demo_run.sh
 
 release-check:          # stage 1: tests on the simulator, no secrets needed
 	bash scripts/release_check.sh $(CONFIG)

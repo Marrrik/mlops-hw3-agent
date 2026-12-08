@@ -15,6 +15,18 @@ else
   action=release
 fi
 [ -f "configs/$target.yaml" ] || { echo "no configs/$target.yaml"; exit 1; }
+# A release needs the latest gate result of the target config to allow it (rollback is never blocked).
+if [ "$action" = release ] && [ "${FORCE:-0}" != 1 ]; then
+  gate_file=$(ls -t results/release/gate_"$target"_gate_*.json 2>/dev/null | head -n 1 || true)
+  if [ -z "$gate_file" ] || ! grep -q '"allowed": true' "$gate_file"; then
+    echo "RELEASE REFUSED: no passing gate result for $target (${gate_file:-none})."
+    echo "Run: make release-check-llm CONFIG=$target   (or FORCE=1 to switch anyway, e.g. for a demo)"
+    exit 2
+  fi
+  echo "gate ok: $gate_file"
+elif [ "${FORCE:-0}" = 1 ]; then
+  echo "FORCE=1: gate check skipped"
+fi
 TOOLS="docker compose --profile tools run --rm --no-deps tools"
 echo "== before: active=$current"
 $TOOLS python -m nimbus.ops.release_info | tee -a "$HIST.details"

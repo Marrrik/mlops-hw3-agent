@@ -18,7 +18,11 @@ invariants:
 
 quality:
   min_gate_auto_pass_rate: 0.75          # all automatic checks of a gate case, real model
-  max_eval_success_regression: 0.10      # candidate scenario success may not drop more than this vs baseline
+  # Regression rules vs baseline on the full eval (score.py summary, mean over attempts). Aligned on 08.12.2026
+  # with the acceptance criteria of reports/EXPERIMENT_PLAN.md; the first version only had a 0.10 success drop.
+  max_eval_success_drop_scenarios: 1     # at most one scenario out of the eval set
+  max_facts_completeness_drop: 0.03
+  max_tools_required_drop: 0.05
 
 ops:                                     # for this environment: Qwen3-8B on an A100 MIG 3g.40gb slice
   max_p95_duration_ms: 25000
